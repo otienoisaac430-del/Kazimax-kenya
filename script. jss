@@ -1,0 +1,250 @@
+/* =========================================
+   KAZIMAX KENYA
+   Website functionality
+   ========================================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  // 1. CONFIGURATION
+  const WHATSAPP_NUMBER = "254742592419";
+
+  // 2. AUTOMATIC COPYRIGHT YEAR
+  const yearElement = document.getElementById("year");
+
+  if (yearElement) {
+    yearElement.textContent = new Date().getFullYear();
+  }
+
+  // 3. MOBILE NAVIGATION
+  const menuToggle = document.getElementById("menuToggle");
+  const mainNav = document.getElementById("mainNav");
+
+  if (menuToggle && mainNav) {
+    menuToggle.addEventListener("click", function () {
+      const isOpen = mainNav.classList.toggle("open");
+
+      menuToggle.setAttribute("aria-expanded", isOpen);
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation" : "Open navigation"
+      );
+    });
+
+    mainNav.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        mainNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  // 4. REGISTRATION PANELS
+  const registrationButtons = document.querySelectorAll("[data-open]");
+
+  registrationButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+
+      const selected = button.dataset.open;
+
+      document.querySelectorAll(".registration-panel").forEach(
+        function (panel) {
+          panel.hidden = true;
+        }
+      );
+
+      const panel = document.getElementById(
+        selected + "Panel"
+      );
+
+      if (panel) {
+        panel.hidden = false;
+
+        panel.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+      }
+    });
+  });
+
+  // 5. CLOSE REGISTRATION PANELS
+  document.querySelectorAll(".close-panel").forEach(
+    function (button) {
+
+      button.addEventListener("click", function () {
+
+        const panel = button.closest(".registration-panel");
+
+        if (panel) {
+          panel.hidden = true;
+        }
+
+      });
+
+    }
+  );
+
+  // 6. WHATSAPP MESSAGE FUNCTION
+  function sendToWhatsApp(message) {
+
+    const url =
+      "https://wa.me/" +
+      WHATSAPP_NUMBER +
+      "?text=" +
+      encodeURIComponent(message);
+
+    const whatsappWindow = window.open(
+      url,
+      "_blank",
+      "noopener,noreferrer"
+    );
+
+    if (!whatsappWindow) {
+      window.location.href = url;
+    }
+
+  }
+
+  // 7. COLLECT FORM INFORMATION
+  function collectFormData(form) {
+
+    const formData = new FormData(form);
+    const data = {};
+
+    formData.forEach(function (value, key) {
+      data[key] = String(value).trim();
+    });
+
+    return data;
+  }
+
+  // 8. CUSTOMER BOOKING
+  const bookingForm = document.getElementById("bookingForm");
+
+  if (bookingForm) {
+
+    bookingForm.addEventListener("submit", function (event) {
+
+      event.preventDefault();
+
+      if (!bookingForm.reportValidity()) {
+        return;
+      }
+
+      const data = collectFormData(bookingForm);
+
+      const message = `
+*KAZIMAX KENYA - CUSTOMER BOOKING REQUEST*
+
+Customer name: ${data.name}
+Phone number: ${data.phone}
+
+Service required: ${data.service}
+Work location: ${data.location}
+Preferred date: ${data.date || "Not specified"}
+Estimated duration: ${data.duration || "Not specified"}
+
+Additional details:
+${data.details || "None provided"}
+
+Please assist with this request.
+
+Book and get your job done.
+      `.trim();
+
+      sendToWhatsApp(message);
+
+    });
+
+  }
+
+  // 9. MACHINE AND TRUCK OWNER REGISTRATION
+  const providerForm = document.getElementById("providerForm");
+
+  if (providerForm) {
+
+    providerForm.addEventListener("submit", function (event) {
+
+      event.preventDefault();
+
+      if (!providerForm.reportValidity()) {
+        return;
+      }
+
+      const data = collectFormData(providerForm);
+
+      const message = `
+*KAZIMAX KENYA - PROVIDER REGISTRATION*
+
+Full name: ${data.name}
+Phone number: ${data.phone}
+Equipment type: ${data.equipment}
+Base location: ${data.location}
+
+Additional information:
+${data.details || "None provided"}
+
+I would like to register as a KaziMax machine/truck owner.
+
+Please contact me for follow-up.
+      `.trim();
+
+      sendToWhatsApp(message);
+
+    });
+
+  }
+
+  // 10. WORKER / AGENT REGISTRATION
+  const workerForm = document.getElementById("workerForm");
+
+  if (workerForm) {
+
+    workerForm.addEventListener("submit", function (event) {
+
+      event.preventDefault();
+
+      if (!workerForm.reportValidity()) {
+        return;
+      }
+
+      const data = collectFormData(workerForm);
+
+      const message = `
+*KAZIMAX KENYA - AGENT / WORKER REGISTRATION*
+
+Full name: ${data.name}
+Phone number: ${data.phone}
+Skill / occupation: ${data.skill}
+Location: ${data.location}
+
+Experience / additional details:
+${data.details || "None provided"}
+
+I am interested in joining the KaziMax network.
+
+Please contact me for further information.
+      `.trim();
+
+      sendToWhatsApp(message);
+
+    });
+
+  }
+
+  // 11. PREVENT EMPTY FORM SUBMISSIONS
+  document.querySelectorAll("form").forEach(function (form) {
+
+    form.addEventListener("reset", function () {
+      form.querySelectorAll("input, textarea, select").forEach(
+        function (field) {
+          field.setCustomValidity("");
+        }
+      );
+    });
+
+  });
+
+  console.log("KaziMax Kenya website scripts loaded successfully.");
+
+});
