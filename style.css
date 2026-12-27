@@ -1,0 +1,97 @@
+
+/* KAZIMAX PROFESSIONAL FINISH */
+
+body {
+  overflow-x: hidden;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+.service-card {
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 35px rgba(7,31,70,.15);
+}
+
+.service-card img {
+  transition: transform .35s ease;
+}
+
+.service-card:hover img {
+  transform: scale(1.04);
+}
+
+.button {
+  transition: all .2s ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.form-card,
+.join-card,
+.steps article {
+  transition: box-shadow .25s ease;
+}
+
+.form-card:focus-within {
+  box-shadow: 0 12px 32px rgba(7,31,70,.13);
+}
+
+.registration-panel[hidden],
+[hidden] {
+  display: none !important;
+}
+
+input:invalid:not(:placeholder-shown),
+textarea:invalid:not(:placeholder-shown) {
+  border-color: #d33;
+}
+
+@media (max-width: 480px) {
+  .container {
+    width: 94%;
+  }
+
+  .hero {
+    padding: 42px 0;
+  }
+
+  .hero h1 {
+    font-size: 2.15rem;
+  }
+
+  .form-card {
+    padding: 18px;
+  }
+
+  .button {
+    width: 100%;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
