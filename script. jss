@@ -5,25 +5,26 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-  // 1. CONFIGURATION
   const WHATSAPP_NUMBER = "254742592419";
 
-  // 2. AUTOMATIC COPYRIGHT YEAR
-  const yearElement = document.getElementById("year");
+  // 1. COPYRIGHT YEAR
+  const yearElement = document.getElementById("currentYear");
 
   if (yearElement) {
     yearElement.textContent = new Date().getFullYear();
   }
 
-  // 3. MOBILE NAVIGATION
+  // 2. MOBILE NAVIGATION
   const menuToggle = document.getElementById("menuToggle");
   const mainNav = document.getElementById("mainNav");
 
   if (menuToggle && mainNav) {
+    menuToggle.setAttribute("aria-expanded", "false");
+
     menuToggle.addEventListener("click", function () {
       const isOpen = mainNav.classList.toggle("open");
 
-      menuToggle.setAttribute("aria-expanded", isOpen);
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
       menuToggle.setAttribute(
         "aria-label",
         isOpen ? "Close navigation" : "Open navigation"
@@ -38,13 +39,12 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // 4. REGISTRATION PANELS
-  const registrationButtons = document.querySelectorAll("[data-open]");
+  // 3. OPEN REGISTRATION FORMS
+  document.querySelectorAll("[data-open]").forEach(function (button) {
 
-  registrationButtons.forEach(function (button) {
     button.addEventListener("click", function () {
 
-      const selected = button.dataset.open;
+      const panelId = button.dataset.open;
 
       document.querySelectorAll(".registration-panel").forEach(
         function (panel) {
@@ -52,9 +52,8 @@ document.addEventListener("DOMContentLoaded", function () {
         }
       );
 
-      const panel = document.getElementById(
-        selected + "Panel"
-      );
+      // Use the exact panel ID from the HTML.
+      const panel = document.getElementById(panelId);
 
       if (panel) {
         panel.hidden = false;
@@ -64,27 +63,27 @@ document.addEventListener("DOMContentLoaded", function () {
           block: "start"
         });
       }
+
     });
+
   });
 
-  // 5. CLOSE REGISTRATION PANELS
-  document.querySelectorAll(".close-panel").forEach(
-    function (button) {
+  // 4. CLOSE REGISTRATION FORMS
+  document.querySelectorAll("[data-close]").forEach(function (button) {
 
-      button.addEventListener("click", function () {
+    button.addEventListener("click", function () {
 
-        const panel = button.closest(".registration-panel");
+      const panel = button.closest(".registration-panel");
 
-        if (panel) {
-          panel.hidden = true;
-        }
+      if (panel) {
+        panel.hidden = true;
+      }
 
-      });
+    });
 
-    }
-  );
+  });
 
-  // 6. WHATSAPP MESSAGE FUNCTION
+  // 5. WHATSAPP FUNCTION
   function sendToWhatsApp(message) {
 
     const url =
@@ -93,19 +92,11 @@ document.addEventListener("DOMContentLoaded", function () {
       "?text=" +
       encodeURIComponent(message);
 
-    const whatsappWindow = window.open(
-      url,
-      "_blank",
-      "noopener,noreferrer"
-    );
-
-    if (!whatsappWindow) {
-      window.location.href = url;
-    }
+    window.location.href = url;
 
   }
 
-  // 7. COLLECT FORM INFORMATION
+  // 6. COLLECT FORM DATA
   function collectFormData(form) {
 
     const formData = new FormData(form);
@@ -118,7 +109,7 @@ document.addEventListener("DOMContentLoaded", function () {
     return data;
   }
 
-  // 8. CUSTOMER BOOKING
+  // 7. CUSTOMER BOOKING
   const bookingForm = document.getElementById("bookingForm");
 
   if (bookingForm) {
@@ -127,9 +118,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
       event.preventDefault();
 
-      if (!bookingForm.reportValidity()) {
-        return;
-      }
+      if (!bookingForm.reportValidity()) return;
 
       const data = collectFormData(bookingForm);
 
@@ -140,16 +129,16 @@ Customer name: ${data.name}
 Phone number: ${data.phone}
 
 Service required: ${data.service}
-Work location: ${data.location}
+Job location: ${data.location}
 Preferred date: ${data.date || "Not specified"}
-Estimated duration: ${data.duration || "Not specified"}
+Duration / quantity: ${data.duration || "Not specified"}
 
-Additional details:
+Additional job details:
 ${data.details || "None provided"}
 
-Please assist with this request.
+Please assist with this booking request.
 
-Book and get your job done.
+*Book and get your job done.*
       `.trim();
 
       sendToWhatsApp(message);
@@ -158,7 +147,7 @@ Book and get your job done.
 
   }
 
-  // 9. MACHINE AND TRUCK OWNER REGISTRATION
+  // 8. TRUCK AND MACHINERY OWNER REGISTRATION
   const providerForm = document.getElementById("providerForm");
 
   if (providerForm) {
@@ -167,24 +156,26 @@ Book and get your job done.
 
       event.preventDefault();
 
-      if (!providerForm.reportValidity()) {
-        return;
-      }
+      if (!providerForm.reportValidity()) return;
 
       const data = collectFormData(providerForm);
 
       const message = `
-*KAZIMAX KENYA - PROVIDER REGISTRATION*
+*KAZIMAX KENYA - TRUCK / MACHINERY OWNER REGISTRATION*
 
 Full name: ${data.name}
+Business name: ${data.business || "Not provided"}
+Email: ${data.email || "Not provided"}
 Phone number: ${data.phone}
+
 Equipment type: ${data.equipment}
-Base location: ${data.location}
+Town of operation: ${data.location}
+Preferred communication: ${data.communication || "Not specified"}
 
 Additional information:
 ${data.details || "None provided"}
 
-I would like to register as a KaziMax machine/truck owner.
+I would like to register as a KaziMax truck/machinery owner.
 
 Please contact me for follow-up.
       `.trim();
@@ -195,7 +186,7 @@ Please contact me for follow-up.
 
   }
 
-  // 10. WORKER / AGENT REGISTRATION
+  // 9. AGENT REGISTRATION
   const workerForm = document.getElementById("workerForm");
 
   if (workerForm) {
@@ -204,26 +195,29 @@ Please contact me for follow-up.
 
       event.preventDefault();
 
-      if (!workerForm.reportValidity()) {
-        return;
-      }
+      if (!workerForm.reportValidity()) return;
 
       const data = collectFormData(workerForm);
 
       const message = `
-*KAZIMAX KENYA - AGENT / WORKER REGISTRATION*
+*KAZIMAX KENYA - AGENT REGISTRATION*
 
 Full name: ${data.name}
 Phone number: ${data.phone}
-Skill / occupation: ${data.skill}
-Location: ${data.location}
 
-Experience / additional details:
+County: ${data.county}
+Sub-county: ${data.subcounty}
+Village / Area: ${data.location}
+Age: ${data.age}
+
+Experience / additional information:
 ${data.details || "None provided"}
 
-I am interested in joining the KaziMax network.
+I am interested in becoming a KaziMax agent.
 
 Please contact me for further information.
+
+*Book and get your job done.*
       `.trim();
 
       sendToWhatsApp(message);
@@ -232,19 +226,6 @@ Please contact me for further information.
 
   }
 
-  // 11. PREVENT EMPTY FORM SUBMISSIONS
-  document.querySelectorAll("form").forEach(function (form) {
-
-    form.addEventListener("reset", function () {
-      form.querySelectorAll("input, textarea, select").forEach(
-        function (field) {
-          field.setCustomValidity("");
-        }
-      );
-    });
-
-  });
-
-  console.log("KaziMax Kenya website scripts loaded successfully.");
+  console.log("KaziMax Kenya scripts loaded successfully.");
 
 });
