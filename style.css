@@ -1761,3 +1761,54 @@ body {
     font-size: 9px;
   }
 }
+/* KAZIMAX INTEGRATED EXCAVATOR K LOGO */
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+}
+
+.kazimax-symbol {
+  width: 49px;
+  height: 54px;
+  flex-shrink: 0;
+}
+
+.brand-wording {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.brand-name {
+  color: #071f46 !important;
+  font-size: 29px;
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  line-height: 1;
+}
+
+.brand-name span {
+  color: #e9a900;
+}
+
+.brand-country {
+  color: #071f46 !important;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  margin-top: 5px;
+}
+
+@media (max-width: 480px) {
+  .kazimax-symbol {
+    width: 43px;
+    height: 48px;
+  }
+
+  .brand-name {
+    font-size: 25px;
+  }
+}
