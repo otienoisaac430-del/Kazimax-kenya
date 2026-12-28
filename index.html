@@ -17,70 +17,20 @@
   <header class="site-header">
     <div class="container header-inner">
 
-      <!-- KAZIMAX INTEGRATED EXCAVATOR K LOGO -->
-      <a href="#home" class="brand brand-logo" aria-label="KaziMax Kenya home">
-
-        <svg class="kazimax-symbol"
-             viewBox="0 0 64 70"
-             xmlns="http://www.w3.org/2000/svg"
-             role="img"
-             aria-label="Excavator arm forming the letter K">
-
-          <!-- K vertical stem -->
-          <path d="M9 6 V64"
-                fill="none"
-                stroke="#071f46"
-                stroke-width="9"
-                stroke-linecap="square"/>
-
-          <!-- K lower diagonal -->
-          <path d="M14 36 L48 63"
-                fill="none"
-                stroke="#071f46"
-                stroke-width="9"
-                stroke-linecap="square"/>
-
-          <!-- Excavator boom forming upper K diagonal -->
-          <path d="M14 36 L43 10"
-                fill="none"
-                stroke="#ffc928"
-                stroke-width="8"
-                stroke-linecap="round"/>
-
-          <!-- Hydraulic detail -->
-          <path d="M22 29 L39 14"
-                fill="none"
-                stroke="#071f46"
-                stroke-width="2.5"
-                stroke-linecap="round"/>
-
-          <!-- Excavator joint -->
-          <circle cx="23" cy="28" r="3.5" fill="#071f46"/>
-
-          <!-- Excavator bucket -->
-          <path d="M41 8 L53 9 L58 19 L49 27 L42 18 Z"
-                fill="#ffc928"
-                stroke="#071f46"
-                stroke-width="2"/>
-
-          <!-- Bucket teeth -->
-          <path d="M48 26 L47 31 M53 24 L53 29"
-                fill="none"
-                stroke="#071f46"
-                stroke-width="2"/>
-
-        </svg>
-
-        <span class="brand-wording">
-          <span class="brand-name">azi<span>Max</span></span>
-          <span class="brand-country">KENYA</span>
-        </span>
-
+      <!-- OFFICIAL KAZIMAX LOGO -->
+      <a href="#home" class="brand kazimax-picture-brand"
+         aria-label="KaziMax Kenya home">
+        <img
+          src="assets/kazimax-logo.png"
+          alt="KaziMax Kenya"
+          class="kazimax-logo">
       </a>
 
       <button class="menu-toggle" id="menuToggle"
-        type="button" aria-label="Open navigation"
-        aria-controls="mainNav" aria-expanded="false">
+        type="button"
+        aria-label="Open navigation"
+        aria-controls="mainNav"
+        aria-expanded="false">
         ☰
       </button>
 
@@ -129,6 +79,7 @@
     <!-- TRUST STRIP -->
     <section class="trust-strip">
       <div class="container trust-grid">
+
         <div>
           <strong>Reliable</strong>
           <span>Service coordination</span>
@@ -148,6 +99,7 @@
           <strong>Kenya Focused</strong>
           <span>Built for local needs</span>
         </div>
+
       </div>
     </section>
 
@@ -252,6 +204,7 @@
         </div>
 
         <div class="steps-grid">
+
           <div class="step-card">
             <span class="step-number">01</span>
             <h3>Choose a Service</h3>
@@ -269,6 +222,7 @@
             <h3>Get Assistance</h3>
             <p>Our team receives your request and follows up with you.</p>
           </div>
+
         </div>
 
       </div>
@@ -342,6 +296,7 @@
                 <option>Job Opportunity Enquiry</option>
                 <option>Other</option>
               </optgroup>
+
             </select>
           </div>
 
@@ -352,6 +307,7 @@
           </div>
 
           <div class="form-row">
+
             <div class="form-group">
               <label for="bookingDate">Preferred date</label>
               <input type="date" id="bookingDate" name="date">
@@ -362,6 +318,7 @@
               <input type="text" id="bookingDuration" name="duration"
                 placeholder="e.g. 2 days or 10 tonnes">
             </div>
+
           </div>
 
           <div class="form-group">
@@ -581,22 +538,41 @@
 
       <div class="footer-brand">
 
-        <!-- SAME INTEGRATED KAZIMAX LOGO -->
-        <a href="#home" class="brand brand-logo"
+        <!-- OFFICIAL KAZIMAX FOOTER LOGO -->
+        <a href="#home" class="brand kazimax-picture-brand"
            aria-label="KaziMax Kenya home">
+          <img
+            src="assets/kazimax-logo.png"
+            alt="KaziMax Kenya"
+            class="kazimax-logo">
+        </a>
 
-          <svg class="kazimax-symbol"
-               viewBox="0 0 64 70"
-               xmlns="http://www.w3.org/2000/svg"
-               role="img"
-               aria-label="Excavator arm forming the letter K">
+        <p>Book and get your job done.</p>
+      </div>
 
-            <path d="M9 6 V64"
-                  fill="none"
-                  stroke="#071f46"
-                  stroke-width="9"
-                  stroke-linecap="square"/>
+      <div class="footer-contact">
+        <h3>Contact Us</h3>
+        <p>
+          Phone / WhatsApp:
+          <a href="https://wa.me/254742592419">0742 592 419</a>
+        </p>
+        <p>
+          Email:
+          <a href="mailto:info@kazimax.co.ke">info@kazimax.co.ke</a>
+        </p>
+        <p>Serving customers in Kenya.</p>
+      </div>
 
-            <path d="M14 36 L48 63"
-                  fill="none"
-               
+    </div>
+
+    <div class="footer-bottom">
+      <p>© <span id="currentYear">2026</span> KaziMax Kenya. All rights reserved.</p>
+    </div>
+  </footer>
+
+
+  <!-- EXISTING JAVASCRIPT -->
+  <script src="script.js"></script>
+
+</body>
+</html>
