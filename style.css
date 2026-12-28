@@ -1812,3 +1812,35 @@ body {
     font-size: 25px;
   }
 }
+/* OFFICIAL KAZIMAX KENYA PICTURE LOGO */
+
+.kazimax-picture-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  text-decoration: none;
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+.kazimax-logo {
+  display: block;
+  width: 190px;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.footer-brand .kazimax-logo {
+  width: 190px;
+}
+
+@media (max-width: 480px) {
+  .kazimax-logo {
+    width: 155px;
+  }
+
+  .footer-brand .kazimax-logo {
+    width: 170px;
+  }
+}
