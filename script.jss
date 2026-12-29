@@ -1,19 +1,16 @@
 
 /* =========================================
    KAZIMAX KENYA
-   WEBSITE FUNCTIONALITY
+   COMPLETE WEBSITE FUNCTIONALITY
    ========================================= */
 
 document.addEventListener("DOMContentLoaded", function () {
 
-  "use strict";
-
+  // 1. WHATSAPP CONTACT
   const WHATSAPP_NUMBER = "254742592419";
 
-  // =========================================
-  // 1. COPYRIGHT YEAR
-  // =========================================
 
+  // 2. AUTOMATIC COPYRIGHT YEAR
   const currentYear = document.getElementById("currentYear");
 
   if (currentYear) {
@@ -21,73 +18,108 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
 
-  // =========================================
-  // 2. MOBILE NAVIGATION MENU
-  // =========================================
-
+  // 3. MOBILE NAVIGATION - THREE-LINE MENU
   const menuToggle = document.getElementById("menuToggle");
   const mainNav = document.getElementById("mainNav");
+
+  function closeMenu() {
+    if (!menuToggle || !mainNav) return;
+
+    mainNav.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open navigation");
+    menuToggle.textContent = "☰";
+  }
+
+  function openMenu() {
+    if (!menuToggle || !mainNav) return;
+
+    mainNav.classList.add("open");
+    menuToggle.setAttribute("aria-expanded", "true");
+    menuToggle.setAttribute("aria-label", "Close navigation");
+    menuToggle.textContent = "✕";
+  }
 
   if (menuToggle && mainNav) {
 
     menuToggle.addEventListener("click", function () {
 
-      const isOpen = mainNav.classList.toggle("active");
+      const isOpen = mainNav.classList.contains("open");
 
-      menuToggle.classList.toggle("active", isOpen);
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      if (isOpen) {
+        closeMenu();
+      } else {
+        openMenu();
+      }
 
     });
 
     // Close menu after selecting a navigation link
-
     mainNav.querySelectorAll("a").forEach(function (link) {
 
       link.addEventListener("click", function () {
-
-        mainNav.classList.remove("active");
-        menuToggle.classList.remove("active");
-        menuToggle.setAttribute("aria-expanded", "false");
-
+        closeMenu();
       });
 
     });
 
-  }
+    // Close menu when pressing Escape
+    document.addEventListener("keydown", function (event) {
 
+      if (event.key === "Escape") {
+        closeMenu();
+      }
 
-  // =========================================
-  // 3. REGISTRATION PANELS
-  // =========================================
+    });
 
-  const openButtons = document.querySelectorAll("[data-open]");
-  const closeButtons = document.querySelectorAll("[data-close]");
+    // Close menu when clicking outside it
+    document.addEventListener("click", function (event) {
 
-  function closeAllPanels() {
+      const clickedInsideMenu = mainNav.contains(event.target);
+      const clickedToggle = menuToggle.contains(event.target);
 
-    document.querySelectorAll(".registration-panel").forEach(function (panel) {
-      panel.classList.remove("active");
+      if (!clickedInsideMenu && !clickedToggle) {
+        closeMenu();
+      }
+
     });
 
   }
 
-  openButtons.forEach(function (button) {
+
+  // 4. REGISTRATION FORM PANELS
+  const registrationButtons = document.querySelectorAll("[data-open]");
+  const closeButtons = document.querySelectorAll("[data-close]");
+
+  function closeAllRegistrationPanels() {
+
+    document.querySelectorAll(".registration-panel").forEach(function (panel) {
+      panel.hidden = true;
+    });
+
+  }
+
+  registrationButtons.forEach(function (button) {
 
     button.addEventListener("click", function () {
 
       const panelId = button.getAttribute("data-open");
-      const panel = document.getElementById(panelId);
+      const selectedPanel = document.getElementById(panelId);
 
-      if (!panel) return;
+      if (!selectedPanel) return;
 
-      closeAllPanels();
+      const wasAlreadyOpen = !selectedPanel.hidden;
 
-      panel.classList.add("active");
+      closeAllRegistrationPanels();
 
-      panel.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-      });
+      if (!wasAlreadyOpen) {
+        selectedPanel.hidden = false;
+
+        selectedPanel.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+      }
 
     });
 
@@ -100,7 +132,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const panel = button.closest(".registration-panel");
 
       if (panel) {
-        panel.classList.remove("active");
+        panel.hidden = true;
       }
 
     });
@@ -108,108 +140,67 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
 
-  // =========================================
-  // 4. WHATSAPP MESSAGE FUNCTION
-  // =========================================
-
-  function sendWhatsAppMessage(message) {
-
-    const encodedMessage = encodeURIComponent(message);
+  // 5. SEND INFORMATION TO WHATSAPP
+  function sendToWhatsApp(message) {
 
     const whatsappURL =
-      "https://wa.me/" + WHATSAPP_NUMBER +
-      "?text=" + encodedMessage;
+      "https://wa.me/" +
+      WHATSAPP_NUMBER +
+      "?text=" +
+      encodeURIComponent(message);
 
-    window.open(whatsappURL, "_blank", "noopener,noreferrer");
+    window.location.href = whatsappURL;
 
   }
 
 
-  // =========================================
-  // 5. BOOKING FORM
-  // =========================================
+  // 6. COLLECT FORM INFORMATION
+  function collectFormData(form) {
 
-  const bookingForm = document.getElementById("bookingForm");
+    const formData = new FormData(form);
+    const data = {};
 
-  const bookingService = document.getElementById("bookingService");
-  const bookingDetails = document.getElementById("bookingDetails");
-  const bookingDuration = document.getElementById("bookingDuration");
+    formData.forEach(function (value, key) {
 
-  // Service-specific instructions
+      data[key] = String(value).trim();
 
-  const serviceInstructions = {
+    });
 
-    "Tipper Trucks":
-      "Please include material required, quantity, loading location and delivery destination.",
+    return data;
 
-    "Excavators":
-      "Please describe the type of work, site location and expected duration.",
+  }
 
-    "Bulldozers":
-      "Please describe the work required, site location and expected duration.",
 
-    "Tractors and Farm Equipment":
-      "Please describe the farm work required, farm location, acreage and preferred date.",
+  // 7. FORMAT FORM INFORMATION
+  function formatMessage(title, data) {
 
-    "Murram":
-      "Please include the quantity required, site location and delivery requirements.",
+    let message = title + "\n\n";
 
-    "Sand and Ballast":
-      "Please specify the material, quantity, loading location and delivery destination.",
+    Object.keys(data).forEach(function (key) {
 
-    "Water Bowser":
-      "Please include the amount of water required, delivery location and intended use.",
+      if (data[key]) {
 
-    "Logistics and Relocation":
-      "Please include pickup location, destination, type and size of goods to be transported."
+        const formattedKey = key
+          .replace(/([A-Z])/g, " $1")
+          .replace(/^./, function (letter) {
+            return letter.toUpperCase();
+          });
 
-  };
-
-  if (bookingService && bookingDetails) {
-
-    bookingService.addEventListener("change", function () {
-
-      const selectedService = bookingService.value;
-
-      bookingDetails.placeholder =
-        serviceInstructions[selectedService] ||
-        "Provide details about the service you need.";
-
-      if (bookingDuration) {
-
-        if (selectedService === "Tipper Trucks") {
-          bookingDuration.placeholder = "e.g. 10 tonnes or 5 trips";
-        }
-
-        else if (selectedService === "Murram") {
-          bookingDuration.placeholder = "e.g. 10 tonnes or 2 truckloads";
-        }
-
-        else if (selectedService === "Sand and Ballast") {
-          bookingDuration.placeholder = "e.g. 5 tonnes or 3 trips";
-        }
-
-        else if (
-          selectedService === "Excavators" ||
-          selectedService === "Bulldozers"
-        ) {
-          bookingDuration.placeholder = "e.g. 2 days or 8 hours";
-        }
-
-        else if (selectedService === "Logistics and Relocation") {
-          bookingDuration.placeholder = "e.g. Small, medium or large load";
-        }
-
-        else {
-          bookingDuration.placeholder = "Enter quantity or expected duration";
-        }
+        message += formattedKey + ": " + data[key] + "\n";
 
       }
 
     });
 
+    message += "\nSent through the KaziMax Kenya website.";
+
+    return message;
+
   }
 
+
+  // 8. BOOKING FORM
+  const bookingForm = document.getElementById("bookingForm");
 
   if (bookingForm) {
 
@@ -217,47 +208,31 @@ document.addEventListener("DOMContentLoaded", function () {
 
       event.preventDefault();
 
-      if (!bookingForm.checkValidity()) {
-        bookingForm.reportValidity();
-        return;
-      }
+      if (!bookingForm.reportValidity()) return;
 
-      const formData = new FormData(bookingForm);
+      const data = collectFormData(bookingForm);
 
-      const name = formData.get("name") || "";
-      const phone = formData.get("phone") || "";
-      const service = formData.get("service") || "";
-      const location = formData.get("location") || "";
-      const date = formData.get("date") || "";
-      const duration = formData.get("duration") || "";
-      const details = formData.get("details") || "";
+      const message = formatMessage(
+        "NEW KAZIMAX SERVICE BOOKING REQUEST",
+        {
+          "Full Name": data.name,
+          "Phone Number": data.phone,
+          "Service Required": data.service,
+          "Job Location": data.location,
+          "Preferred Date": data.date,
+          "Duration / Quantity": data.duration,
+          "Additional Details": data.details
+        }
+      );
 
-      const message =
-        "KAZIMAX KENYA - NEW SERVICE BOOKING\n\n" +
-
-        "Customer Name: " + name + "\n" +
-        "Phone Number: " + phone + "\n" +
-        "Service Required: " + service + "\n" +
-        "Job Location: " + location + "\n" +
-        "Preferred Date: " + date + "\n" +
-        "Quantity / Duration: " + (duration || "Not specified") + "\n\n" +
-
-        "JOB DETAILS:\n" +
-        (details || "No additional details provided.") +
-
-        "\n\nSent through the KaziMax Kenya website.";
-
-      sendWhatsAppMessage(message);
+      sendToWhatsApp(message);
 
     });
 
   }
 
 
-  // =========================================
-  // 6. TRUCK OWNER REGISTRATION
-  // =========================================
-
+  // 9. TRUCK AND MACHINERY OWNER REGISTRATION
   const providerForm = document.getElementById("providerForm");
 
   if (providerForm) {
@@ -266,49 +241,32 @@ document.addEventListener("DOMContentLoaded", function () {
 
       event.preventDefault();
 
-      if (!providerForm.checkValidity()) {
-        providerForm.reportValidity();
-        return;
-      }
+      if (!providerForm.reportValidity()) return;
 
-      const formData = new FormData(providerForm);
+      const data = collectFormData(providerForm);
 
-      const name = formData.get("name") || "";
-      const business = formData.get("business") || "";
-      const email = formData.get("email") || "";
-      const phone = formData.get("phone") || "";
-      const equipment = formData.get("equipment") || "";
-      const location = formData.get("location") || "";
-      const communication = formData.get("communication") || "";
-      const details = formData.get("details") || "";
+      const message = formatMessage(
+        "NEW KAZIMAX TRUCK / MACHINERY OWNER REGISTRATION",
+        {
+          "Full Name": data.name,
+          "Business Name": data.business,
+          "Email Address": data.email,
+          "Phone Number": data.phone,
+          "Equipment / Vehicle": data.equipment,
+          "Town of Operation": data.location,
+          "Preferred Communication": data.communication,
+          "Additional Information": data.details
+        }
+      );
 
-      const message =
-        "KAZIMAX KENYA - TRUCK OWNER REGISTRATION\n\n" +
-
-        "Full Name: " + name + "\n" +
-        "Business Name: " + (business || "Not provided") + "\n" +
-        "Email: " + (email || "Not provided") + "\n" +
-        "Phone Number: " + phone + "\n" +
-        "Equipment Owned: " + equipment + "\n" +
-        "Town of Operation: " + location + "\n" +
-        "Preferred Communication: " + communication + "\n\n" +
-
-        "Additional Information:\n" +
-        (details || "None") +
-
-        "\n\nSent through the KaziMax Kenya website.";
-
-      sendWhatsAppMessage(message);
+      sendToWhatsApp(message);
 
     });
 
   }
 
 
-  // =========================================
-  // 7. AGENT REGISTRATION
-  // =========================================
-
+  // 10. KAZIMAX AGENT REGISTRATION
   const workerForm = document.getElementById("workerForm");
 
   if (workerForm) {
@@ -317,66 +275,31 @@ document.addEventListener("DOMContentLoaded", function () {
 
       event.preventDefault();
 
-      if (!workerForm.checkValidity()) {
-        workerForm.reportValidity();
-        return;
-      }
+      if (!workerForm.reportValidity()) return;
 
-      const formData = new FormData(workerForm);
+      const data = collectFormData(workerForm);
 
-      const name = formData.get("name") || "";
-      const phone = formData.get("phone") || "";
-      const whatsapp = formData.get("whatsapp") || "";
-      const county = formData.get("county") || "";
-      const subcounty = formData.get("subcounty") || "";
-      const location = formData.get("location") || "";
-      const age = formData.get("age") || "";
-      const details = formData.get("details") || "";
+      const message = formatMessage(
+        "NEW KAZIMAX AGENT REGISTRATION",
+        {
+          "Full Name": data.name,
+          "Phone Number": data.phone,
+          "County": data.county,
+          "Sub-county": data.subcounty,
+          "Village / Area": data.location,
+          "Age": data.age,
+          "Experience / Additional Information": data.details
+        }
+      );
 
-      /*
-        National ID is deliberately not placed in a WhatsApp URL.
-        It should only be collected and transmitted through a
-        properly secured registration system.
-      */
-
-      const message =
-        "KAZIMAX KENYA - AGENT REGISTRATION\n\n" +
-
-        "Full Name: " + name + "\n" +
-        "Phone Number: " + phone + "\n" +
-        "WhatsApp Number: " + whatsapp + "\n" +
-        "County: " + county + "\n" +
-        "Subcounty: " + subcounty + "\n" +
-        "Village: " + location + "\n" +
-        "Age: " + age + "\n\n" +
-
-        "Additional Information:\n" +
-        (details || "None") +
-
-        "\n\nNational ID will be handled through secure registration.\n" +
-        "Sent through the KaziMax Kenya website.";
-
-      sendWhatsAppMessage(message);
+      sendToWhatsApp(message);
 
     });
 
   }
 
 
-  // =========================================
-  // 8. CLOSE REGISTRATION PANELS AFTER
-  //    SUCCESSFUL WHATSAPP HANDOFF
-  // =========================================
-
-  // The forms remain open until the user closes them.
-  // WhatsApp handoff does not confirm that KaziMax
-  // has received or processed a registration.
-
-
-  // =========================================
-  // 9. BASIC CONSOLE CONFIRMATION
-  // =========================================
-
-  console.log("KaziMax Kenya website script loaded successfully.");
+  // 11. WEBSITE LOAD CONFIRMATION
+  console.log("KaziMax Kenya website loaded successfully.");
 
 });
