@@ -882,7 +882,10 @@ textarea:focus-visible {
     z-index: 9999;
     box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
   }
-
+/* FIX: Prevent duplicate hero photograph */
+.hero-background {
+  display: none !important;
+}
   .main-nav.open {
     display: flex !important;
   }
