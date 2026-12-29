@@ -87,7 +87,6 @@ button {
   gap: 20px;
 }
 
-/* Official picture logo */
 .logo-container {
   display: flex;
   align-items: center;
@@ -139,7 +138,14 @@ button {
 
 /* 3. HERO SECTION */
 .hero {
-  background: linear-gradient(110deg, #071f46 0%, #102f60 100%);
+  background:
+    linear-gradient(
+      110deg,
+      rgba(7, 31, 70, 0.88) 0%,
+      rgba(16, 47, 96, 0.65) 100%
+    ),
+    url("hero.jpg") center center / cover no-repeat;
+
   color: var(--white);
   padding: 100px 0;
   min-height: 440px;
@@ -607,6 +613,7 @@ button {
 
 /* 13. TABLET RESPONSIVENESS */
 @media (max-width: 900px) {
+
   .main-nav {
     gap: 14px;
   }
@@ -684,6 +691,7 @@ button {
   .hero {
     padding: 70px 0;
     min-height: 390px;
+    background-position: center center;
   }
 
   .hero h1 {
