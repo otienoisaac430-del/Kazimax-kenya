@@ -7,7 +7,6 @@
   <meta name="theme-color" content="#071f46">
   <meta name="description" content="KaziMax Kenya — book construction machinery, trucks, building materials, farm equipment and logistics services. Book and get your job done.">
   <title>KaziMax Kenya | Book and Get Your Job Done</title>
-
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -17,12 +16,10 @@
   <header class="site-header">
     <div class="container header-inner">
 
-      <!-- OFFICIAL KAZIMAX LOGO -->
       <a href="#home" class="brand logo-container" aria-label="KaziMax Kenya home">
-        <img
-          src="kazimax-logo-1.png"
-          alt="Official KaziMax Kenya Logo"
-          class="kazimax-logo">
+        <img src="kazimax-logo-1.png"
+             alt="Official KaziMax Kenya Logo"
+             class="kazimax-logo">
       </a>
 
       <button class="menu-toggle" id="menuToggle"
@@ -46,10 +43,17 @@
 
   <main>
 
-    <!-- HERO SECTION -->
+    <!-- HERO SECTION WITH BACKGROUND PHOTO -->
     <section class="hero" id="home">
+
+      <img
+        src="hero.jpg"
+        alt="Bulldozer working at a construction site"
+        class="hero-background">
+
       <div class="container hero-content">
         <div class="hero-text">
+
           <span class="eyebrow">YOUR JOB. OUR PRIORITY.</span>
 
           <h1>
@@ -67,6 +71,7 @@
             <a href="#booking" class="btn btn-primary">Book a Service</a>
             <a href="#services" class="btn btn-outline">Explore Services</a>
           </div>
+
         </div>
       </div>
     </section>
@@ -118,7 +123,7 @@
           </article>
 
           <article class="service-card">
-            <img src="trucks.jpg" alt="Tipper truck for transporting construction materials">
+            <img src="trucks.jpg" alt="Tipper truck transporting construction materials">
             <div class="service-card-content">
               <h3>Tipper Trucks & Transport</h3>
               <p>Truck hire for moving materials and other loads.</p>
@@ -127,7 +132,7 @@
           </article>
 
           <article class="service-card">
-            <img src="materials.jpg" alt="Construction materials including sand and ballast">
+            <img src="materials.jpg" alt="Sand and ballast construction materials">
             <div class="service-card-content">
               <h3>Building Materials</h3>
               <p>Sand, ballast, murram and other construction materials.</p>
@@ -286,7 +291,6 @@
           </div>
 
           <div class="form-row">
-
             <div class="form-group">
               <label for="bookingDate">Preferred date</label>
               <input type="date" id="bookingDate" name="date">
@@ -297,13 +301,12 @@
               <input type="text" id="bookingDuration" name="duration"
                 placeholder="e.g. 2 days or 10 tonnes">
             </div>
-
           </div>
 
           <div class="form-group">
             <label for="bookingDetails">Additional job details</label>
             <textarea id="bookingDetails" name="details" rows="4"
-              placeholder="Describe the work, material, quantity, pickup point, destination or any other important details."></textarea>
+              placeholder="Describe the work, material, quantity, pickup point, destination or other important details."></textarea>
           </div>
 
           <button type="submit" class="btn btn-primary btn-full">
@@ -361,7 +364,7 @@
 
         </div>
 
-        <!-- TRUCK / MACHINERY OWNER FORM -->
+        <!-- OWNER REGISTRATION -->
         <div class="registration-panel" id="providerPanel" hidden>
 
           <div class="panel-heading">
@@ -442,7 +445,7 @@
           </form>
         </div>
 
-        <!-- AGENT REGISTRATION FORM -->
+        <!-- AGENT REGISTRATION -->
         <div class="registration-panel" id="workerPanel" hidden>
 
           <div class="panel-heading">
@@ -512,13 +515,10 @@
     <div class="container footer-content">
 
       <div class="footer-brand">
-
-        <!-- OFFICIAL KAZIMAX FOOTER LOGO -->
         <a href="#home" class="brand logo-container" aria-label="KaziMax Kenya home">
-          <img
-            src="kazimax-logo-1.png"
-            alt="Official KaziMax Kenya Logo"
-            class="kazimax-logo">
+          <img src="kazimax-logo-1.png"
+               alt="Official KaziMax Kenya Logo"
+               class="kazimax-logo">
         </a>
 
         <p>Book and get your job done.</p>
@@ -547,7 +547,6 @@
     </div>
   </footer>
 
-  <!-- EXISTING JAVASCRIPT -->
   <script src="script.js"></script>
 
 </body>
