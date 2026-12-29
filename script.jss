@@ -346,7 +346,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
 
-  // 6. KAZIMAX AGENT REGISTRATION
+  // 6. KAZIMAX "agents",
 
   const workerForm = document.getElementById("workerForm");
 
