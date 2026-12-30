@@ -216,7 +216,7 @@ document.addEventListener("DOMContentLoaded", function () {
     );
 
     console.log(
-      "Firestore save successful:",
+      "FIRESTORE SAVE SUCCESSFUL:",
       collectionName,
       documentReference.id
     );
@@ -227,7 +227,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // HANDLE FORM SUBMISSION
 
-  async function processForm(form, collectionName, messageTitle, messageData) {
+  async function processForm(
+    form,
+    collectionName,
+    messageTitle,
+    messageData
+  ) {
 
     if (!form.reportValidity()) return;
 
@@ -247,6 +252,9 @@ document.addEventListener("DOMContentLoaded", function () {
       }
 
       const data = collectFormData(form);
+
+      console.log("Submitting to Firestore:", collectionName);
+      console.log("Form data:", data);
 
       const documentId = await saveToFirestore(
         collectionName,
@@ -268,11 +276,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
     } catch (error) {
 
-      console.error("Firestore submission error:", error);
+      console.error(
+        "KAZIMAX FIRESTORE ERROR:",
+        error
+      );
 
       alert(
         "Your information could not be saved to KaziMax.\n\n" +
-        "Please try again. If the problem continues, contact us."
+        "Error: " + error.message +
+        "\n\nPlease try again."
       );
 
     } finally {
@@ -300,6 +312,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "bookings",
         "NEW KAZIMAX SERVICE BOOKING REQUEST",
         function (data) {
+
           return {
             "Full Name": data.name,
             "Phone Number": data.phone,
@@ -309,6 +322,7 @@ document.addEventListener("DOMContentLoaded", function () {
             "Duration / Quantity": data.duration,
             "Additional Details": data.details
           };
+
         }
       );
     });
@@ -330,6 +344,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "truck_owners",
         "NEW KAZIMAX TRUCK / MACHINERY OWNER REGISTRATION",
         function (data) {
+
           return {
             "Full Name": data.name,
             "Business Name": data.business,
@@ -340,13 +355,14 @@ document.addEventListener("DOMContentLoaded", function () {
             "Preferred Communication": data.communication,
             "Additional Information": data.details
           };
+
         }
       );
     });
   }
 
 
-  // 6. KAZIMAX "agents",
+  // 6. AGENT REGISTRATION
 
   const workerForm = document.getElementById("workerForm");
 
@@ -358,9 +374,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
       await processForm(
         workerForm,
-        "agent_registrations",
+        "agents",
         "NEW KAZIMAX AGENT REGISTRATION",
         function (data) {
+
           return {
             "Full Name": data.name,
             "Phone Number": data.phone,
@@ -370,13 +387,19 @@ document.addEventListener("DOMContentLoaded", function () {
             "Age": data.age,
             "Experience / Additional Information": data.details
           };
+
         }
       );
     });
   }
 
 
+  // WEBSITE INITIALIZATION
+
   console.log("KaziMax Kenya website initialized.");
-  console.log("Firebase Firestore connection initialized.");
+  console.log("Firebase Firestore initialized.");
+  console.log("Bookings collection: bookings");
+  console.log("Truck owners collection: truck_owners");
+  console.log("Agents collection: agents");
 
 });
