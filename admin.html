@@ -1,0 +1,401 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KaziMax Kenya | Admin Dashboard</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f3f6fa;
+ color:#17243a;
+}
+header{
+ background:#071f46;
+ color:white;
+ padding:18px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+.logo{font-size:21px;font-weight:bold}
+.logo span{color:#f5bd28}
+button{
+ border:0;
+ padding:11px 15px;
+ border-radius:7px;
+ cursor:pointer;
+ font-weight:bold;
+}
+.yellow{background:#f5bd28;color:#071f46}
+.dark{background:#071f46;color:white}
+#login{
+ max-width:420px;
+ margin:65px auto;
+ background:white;
+ padding:25px;
+ border-radius:12px;
+ box-shadow:0 3px 15px #0001;
+}
+input{
+ width:100%;
+ padding:13px;
+ margin:10px 0;
+ border:1px solid #ccd3dd;
+ border-radius:7px;
+}
+#dashboard{display:none}
+.container{padding:18px;max-width:1200px;margin:auto}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+.card{
+ background:white;
+ padding:18px;
+ border-radius:10px;
+ box-shadow:0 2px 8px #0001;
+}
+.card h3{font-size:14px;color:#64748b}
+.number{font-size:27px;font-weight:bold;color:#071f46}
+nav{
+ display:flex;
+ gap:8px;
+ overflow-x:auto;
+ padding:15px 0;
+}
+nav button{white-space:nowrap}
+nav button.active{background:#f5bd28;color:#071f46}
+.panel{
+ background:white;
+ padding:15px;
+ border-radius:10px;
+ overflow-x:auto;
+}
+table{width:100%;border-collapse:collapse;min-width:500px}
+th,td{
+ padding:12px;
+ border-bottom:1px solid #e5eaf0;
+ text-align:left;
+ font-size:13px;
+}
+th{background:#f3f6fa}
+.small{font-size:12px;color:#64748b}
+#message{color:#b42318;margin-top:10px}
+@media(min-width:700px){
+ .cards{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">Kazi<span>Max</span> Kenya</div>
+ <button id="logout" class="yellow" style="display:none">
+ Logout
+ </button>
+</header>
+
+<section id="login">
+ <h2>Administrator Login</h2>
+ <p class="small">Authorised KaziMax administrators only.</p>
+
+ <form id="loginForm">
+  <input id="email" type="email"
+   placeholder="Administrator email" required>
+
+  <input id="password" type="password"
+   placeholder="Password" required>
+
+  <button class="dark" style="width:100%">
+   Login to Dashboard
+  </button>
+ </form>
+ <p id="message"></p>
+</section>
+
+<main id="dashboard">
+<div class="container">
+
+<h2>Dashboard Overview</h2>
+<p class="small">KaziMax Kenya administration centre</p>
+
+<div class="cards">
+ <div class="card">
+  <h3>Total Bookings</h3>
+  <div class="number" id="bookingCount">0</div>
+ </div>
+ <div class="card">
+  <h3>Truck Owners</h3>
+  <div class="number" id="ownerCount">0</div>
+ </div>
+ <div class="card">
+  <h3>Agents</h3>
+  <div class="number" id="agentCount">0</div>
+ </div>
+ <div class="card">
+  <h3>Equipment Records</h3>
+  <div class="number" id="equipmentCount">0</div>
+ </div>
+</div>
+
+<nav>
+ <button class="active" data-section="bookings">Bookings</button>
+ <button data-section="truck_owners">Truck Owners</button>
+ <button data-section="agents">Agents</button>
+ <button data-section="equipment">Equipment</button>
+ <button data-section="users">Users</button>
+</nav>
+
+<div class="panel">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+  <h3 id="sectionTitle">Bookings</h3>
+  <button class="yellow" id="refresh">Refresh</button>
+ </div>
+
+ <input id="search" placeholder="Search records...">
+
+ <div id="records">
+  Loading records...
+ </div>
+</div>
+
+<p class="small">KaziMax Kenya | Administrator Control Centre</p>
+
+</div>
+</main>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+ getAuth,
+ signInWithEmailAndPassword,
+ onAuthStateChanged,
+ signOut
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+import {
+ getFirestore,
+ collection,
+ getDocs,
+ doc,
+ updateDoc
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+// EXISTING KAZIMAX FIREBASE CONFIGURATION
+const firebaseConfig = {
+ apiKey: "AIzaSyDt1rRLwBHV_YQEgDNbBXXhAfwLf07SOKE",
+ authDomain: "kazimax-kenya-b3596.firebaseapp.com",
+ projectId: "kazimax-kenya-b3596",
+ storageBucket: "kazimax-kenya-b3596.firebasestorage.app",
+ messagingSenderId: "653453085289",
+ appId: "1:653453085289:web:33db1229609dcb379130f8"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+// ONLY YOUR ADMINISTRATOR UID
+const ADMIN_UID = "R9w6LJsCU8SOCSSAzhNupjO3gyI3";
+
+const login = document.getElementById("login");
+const dashboard = document.getElementById("dashboard");
+const message = document.getElementById("message");
+
+let currentSection = "bookings";
+let currentRecords = [];
+
+document.getElementById("loginForm")
+.addEventListener("submit", async e => {
+ e.preventDefault();
+
+ message.textContent = "Signing in...";
+
+ try {
+  await signInWithEmailAndPassword(
+   auth,
+   document.getElementById("email").value,
+   document.getElementById("password").value
+  );
+ } catch(error) {
+  message.textContent = "Login failed: " + error.message;
+ }
+});
+
+onAuthStateChanged(auth, async user => {
+
+ if(!user){
+  login.style.display = "block";
+  dashboard.style.display = "none";
+  document.getElementById("logout").style.display = "none";
+  return;
+ }
+
+ if(user.uid !== ADMIN_UID){
+  await signOut(auth);
+  message.textContent = "Access denied. Administrator only.";
+  return;
+ }
+
+ login.style.display = "none";
+ dashboard.style.display = "block";
+ document.getElementById("logout").style.display = "block";
+
+ await loadDashboard();
+});
+
+document.getElementById("logout")
+.addEventListener("click", () => signOut(auth));
+
+async function getRecords(name){
+ const snapshot = await getDocs(collection(db,name));
+ return snapshot.docs.map(d => ({
+  id:d.id,
+  ...d.data()
+ }));
+}
+
+async function loadDashboard(){
+ try{
+  const [bookings,owners,agents,equipment] =
+  await Promise.all([
+   getRecords("bookings"),
+   getRecords("truck_owners"),
+   getRecords("agents"),
+   getRecords("equipment")
+  ]);
+
+  document.getElementById("bookingCount").textContent=bookings.length;
+  document.getElementById("ownerCount").textContent=owners.length;
+  document.getElementById("agentCount").textContent=agents.length;
+  document.getElementById("equipmentCount").textContent=equipment.length;
+
+  await loadSection(currentSection);
+
+ }catch(error){
+  document.getElementById("records").textContent =
+   "Could not load records: " + error.message;
+ }
+}
+
+async function loadSection(section){
+ currentSection=section;
+ document.getElementById("sectionTitle").textContent =
+  section.replace("_"," ").toUpperCase();
+
+ document.getElementById("records").textContent="Loading...";
+
+ try{
+  currentRecords=await getRecords(section);
+  renderRecords();
+ }catch(error){
+  document.getElementById("records").textContent =
+   "Error loading " + section + ": " + error.message;
+ }
+}
+
+function renderRecords(){
+ const search=document.getElementById("search").value.toLowerCase();
+
+ const filtered=currentRecords.filter(record =>
+  JSON.stringify(record).toLowerCase().includes(search)
+ );
+
+ if(!filtered.length){
+  document.getElementById("records").textContent="No records found.";
+  return;
+ }
+
+ const columns=Object.keys(filtered[0]).filter(
+  key => typeof filtered[0][key] !== "object"
+ );
+
+ let html="<table><thead><tr>";
+
+ columns.forEach(key=>{
+  html+="<th>"+escapeHTML(key)+"</th>";
+ });
+
+ html+="<th>Action</th></tr></thead><tbody>";
+
+ filtered.forEach(record=>{
+  html+="<tr>";
+
+  columns.forEach(key=>{
+   html+="<td>"+escapeHTML(record[key])+"</td>";
+  });
+
+  html+=`<td><button class="yellow" data-id="${escapeHTML(record.id)}" data-action="status">Update status</button></td>`;
+  html+="</tr>";
+ });
+
+ html+="</tbody></table>";
+
+ document.getElementById("records").innerHTML=html;
+}
+
+function escapeHTML(value){
+ const div=document.createElement("div");
+ div.textContent=String(value ?? "");
+ return div.innerHTML;
+}
+
+document.getElementById("records")
+.addEventListener("click",async e=>{
+ const button=e.target.closest("[data-action='status']");
+ if(!button)return;
+
+ const record=currentRecords.find(r=>r.id===button.dataset.id);
+ if(!record)return;
+
+ const newStatus=prompt(
+  "Enter the new status:",
+  record.status || "Pending"
+ );
+
+ if(newStatus===null || !newStatus.trim())return;
+
+ try{
+  await updateDoc(
+   doc(db,currentSection,record.id),
+   {status:newStatus.trim()}
+  );
+
+  alert("Status updated successfully.");
+  await loadSection(currentSection);
+
+ }catch(error){
+  alert("Update failed: "+error.message);
+ }
+});
+
+document.querySelectorAll("nav button").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll("nav button")
+   .forEach(b=>b.classList.remove("active"));
+
+  button.classList.add("active");
+  document.getElementById("search").value="";
+  loadSection(button.dataset.section);
+ });
+});
+
+document.getElementById("refresh")
+.addEventListener("click",loadDashboard);
+
+document.getElementById("search")
+.addEventListener("input",renderRecords);
+
+</script>
+</body>
+</html>
