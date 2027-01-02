@@ -441,4 +441,129 @@ async function updateStatus(record){
 
   if(isCatalogue){
    if(!["true","false"].includes(nextValue.toLowerCase())){
-    throw new Error("Enter true 
+    throw new Error("Enter true or false.");
+   }
+   nextValue=nextValue.toLowerCase()==="true";
+  }
+
+  await updateDoc(
+   doc(db,collectionFor(currentSection),record.id),
+   {[field]:nextValue,updatedAt:serverTimestamp()}
+  );
+
+  showNotice(
+   isCatalogue
+    ?(nextValue?"Catalogue item published.":"Catalogue item unpublished.")
+    :"Status updated successfully.",
+   "success-note"
+  );
+
+  await fetchAndRender();
+  await loadOverview();
+
+ }catch(err){
+  alert("Status update failed: "+err.message);
+ }
+}
+
+$("records").addEventListener("click",async e=>{
+ const btn=e.target.closest("[data-action]");
+ if(!btn)return;
+
+ const record=findRecord(btn.dataset.id);
+ if(!record)return;
+
+ if(btn.dataset.action==="view")showRecord(record);
+ if(btn.dataset.action==="edit")editRecord(record);
+ if(btn.dataset.action==="status")await updateStatus(record);
+});
+
+function addDocument(section){
+ const template=section==="catalogue"?{
+  name:"",
+  category:"",
+  description:"",
+  uses:"",
+  requirements:"",
+  price:"",
+  unit:"",
+  availability:"Available",
+  coverage:"",
+  faqs:[],
+  imageUrl:"",
+  published:false
+ }:{
+  name:"",
+  category:"",
+  type:"",
+  ownerId:"",
+  ownerName:"",
+  location:"",
+  description:"",
+  imageUrl:"",
+  availability:"Available"
+ };
+
+ openModal(
+  section==="catalogue"?"Add catalogue item":"Register equipment",
+  `<p class="small">Enter a valid JSON object.</p>
+   <textarea id="jsonEditor" spellcheck="false">${escapeHTML(JSON.stringify(template,null,2))}</textarea>`,
+  [
+   `<button class="light" id="cancelEdit">Cancel</button>`,
+   `<button class="yellow" id="saveEdit">Save record</button>`
+  ]
+ );
+
+ $("cancelEdit").onclick=closeModal;
+
+ $("saveEdit").onclick=async()=>{
+  try{
+   const data=JSON.parse($("jsonEditor").value);
+
+   if(!data||Array.isArray(data)||typeof data!=="object"){
+    throw new Error("Enter a JSON object.");
+   }
+
+   if(!data.name){
+    throw new Error("Please enter a name.");
+   }
+
+   data.createdAt=serverTimestamp();
+
+   const ref=await addDoc(collection(db,section),data);
+
+   closeModal();
+   showNotice("Record added. Document ID: "+ref.id,"success-note");
+   await fetchAndRender();
+   await loadOverview();
+
+  }catch(err){
+   alert("Could not add record: "+err.message);
+  }
+ };
+}
+
+$("addButton").addEventListener("click",()=>addDocument(currentSection));
+$("search").addEventListener("input",renderRecords);
+
+$("refresh").addEventListener("click",async()=>{
+ await fetchAndRender();
+ await loadOverview();
+});
+
+$("homeRefresh").addEventListener("click",async()=>{
+ await loadOverview();
+ await fetchAndRender();
+});
+
+document.querySelectorAll(".menu-card").forEach(btn=>
+ btn.addEventListener("click",()=>loadSection(btn.dataset.section))
+);
+
+$("collectionSelect").addEventListener("change",async()=>{
+ currentCollection=$("collectionSelect").value;
+ await fetchAndRender();
+});
+</script>
+</body>
+</html>
