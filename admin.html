@@ -7,142 +7,85 @@
 <title>KaziMax Kenya | Admin Dashboard</title>
 <style>
 :root{--navy:#071f46;--yellow:#f5bd28;--bg:#f3f6fa;--ink:#17243a;--muted:#64748b;--line:#e5eaf0;--white:#fff;--red:#b42318;--green:#087443}
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink)}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink)}
 header{background:var(--navy);color:#fff;padding:15px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
-.logo{font-size:21px;font-weight:bold}.logo span{color:var(--yellow)}
-button{border:0;padding:11px 14px;border-radius:7px;cursor:pointer;font-weight:bold;font-size:13px}
-button:disabled{opacity:.55;cursor:not-allowed}
+.logo{font-size:21px;font-weight:bold}.logo span{color:var(--yellow)}button{border:0;padding:11px 14px;border-radius:7px;cursor:pointer;font-weight:bold;font-size:13px}button:disabled{opacity:.55;cursor:not-allowed}
 .yellow{background:var(--yellow);color:var(--navy)}.dark{background:var(--navy);color:#fff}.light{background:#edf2f8;color:var(--navy)}.danger{background:#fee4e2;color:var(--red)}.green{background:#dcfae6;color:var(--green)}
 #login{max-width:420px;margin:55px auto;background:#fff;padding:24px;border-radius:12px;box-shadow:0 3px 15px #0001}
-input,textarea,select{width:100%;padding:12px;margin:7px 0;border:1px solid #ccd3dd;border-radius:7px;background:#fff;color:var(--ink);font:inherit}
-textarea{min-height:145px;resize:vertical}
-label{font-size:12px;font-weight:bold;color:#475569;display:block;margin-top:10px}
-#dashboard{display:none}.container{padding:17px;max-width:1200px;margin:auto}
-.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.small{font-size:12px;color:var(--muted);line-height:1.5}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
-.stat,.menu-card,.panel{background:#fff;border-radius:11px;box-shadow:0 2px 8px #0001}
-.stat{padding:14px}.stat h3{font-size:12px;color:var(--muted);margin:0 0 8px}.number{font-size:26px;font-weight:bold;color:var(--navy)}
-.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
-.menu-card{padding:15px;text-align:left;min-height:95px;border:1px solid transparent;color:var(--ink)}
-.menu-card.active{border:2px solid var(--yellow);background:#fffaf0}
-.menu-card strong{display:block;margin:7px 0 4px;font-size:14px}.menu-card span{font-size:11px;color:var(--muted);font-weight:normal}
-.menu-icon{font-size:21px}.panel{padding:15px;margin-top:12px}
-.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.panel h3{margin:4px 0 10px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.toolbar input{flex:1;min-width:150px}
-.record-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
-.record{border:1px solid var(--line);border-radius:9px;padding:12px;background:#fff;min-width:0}
-.record-title{font-weight:bold;color:var(--navy);overflow-wrap:anywhere;margin-bottom:8px}
-.record-fields{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.field{font-size:12px;overflow-wrap:anywhere}.field b{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;margin-bottom:2px}
-.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
-.actions button{padding:9px 11px}
-.empty{padding:25px;text-align:center;color:var(--muted);background:#f8fafc;border-radius:8px;margin-top:12px}
-.notice{padding:12px;border-radius:8px;background:#fff7df;color:#775400;font-size:12px;line-height:1.5;margin:12px 0}
-.success-note{background:#e9f8ef;color:#12633b}.error-note{background:#fff0ef;color:#a32118}
-.modal-backdrop{display:none;position:fixed;inset:0;background:#071f4688;z-index:20;padding:15px;overflow:auto}
-.modal{background:#fff;border-radius:12px;max-width:650px;margin:30px auto;padding:18px;box-shadow:0 8px 35px #0003}
-.modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.modal pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f6fa;padding:12px;border-radius:8px;font-size:12px}
-.modal-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px}
-#message{color:var(--red);margin-top:10px}
-.hidden{display:none!important}
-footer{padding:20px 0;color:var(--muted);font-size:11px}
+input,textarea,select{width:100%;padding:12px;margin:7px 0;border:1px solid #ccd3dd;border-radius:7px;background:#fff;color:var(--ink);font:inherit}textarea{min-height:145px;resize:vertical}
+label{font-size:12px;font-weight:bold;color:#475569;display:block;margin-top:10px}#dashboard{display:none}.container{padding:17px;max-width:1200px;margin:auto}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.small{font-size:12px;color:var(--muted);line-height:1.5}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}.stat,.menu-card,.panel{background:#fff;border-radius:11px;box-shadow:0 2px 8px #0001}.stat{padding:14px}.stat h3{font-size:12px;color:var(--muted);margin:0 0 8px}.number{font-size:26px;font-weight:bold;color:var(--navy)}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}.menu-card{padding:15px;text-align:left;min-height:95px;border:1px solid transparent;color:var(--ink)}.menu-card.active{border:2px solid var(--yellow);background:#fffaf0}
+.menu-card strong{display:block;margin:7px 0 4px;font-size:14px}.menu-card span{font-size:11px;color:var(--muted);font-weight:normal}.menu-icon{font-size:21px}
+.panel{padding:15px;margin-top:12px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.panel h3{margin:4px 0 10px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.toolbar input{flex:1;min-width:150px}
+.record-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}.record{border:1px solid var(--line);border-radius:9px;padding:12px;background:#fff;min-width:0}.record-title{font-weight:bold;color:var(--navy);overflow-wrap:anywhere;margin-bottom:8px}
+.record-fields{display:grid;grid-template-columns:1fr 1fr;gap:7px}.field{font-size:12px;overflow-wrap:anywhere}.field b{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;margin-bottom:2px}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.actions button{padding:9px 11px}
+.empty{padding:25px;text-align:center;color:var(--muted);background:#f8fafc;border-radius:8px;margin-top:12px}.notice{padding:12px;border-radius:8px;background:#fff7df;color:#775400;font-size:12px;line-height:1.5;margin:12px 0}
+.success-note{background:#e9f8ef;color:#12633b}.error-note{background:#fff0ef;color:#a32118}.modal-backdrop{display:none;position:fixed;inset:0;background:#071f4688;z-index:20;padding:15px;overflow:auto}
+.modal{background:#fff;border-radius:12px;max-width:650px;margin:30px auto;padding:18px;box-shadow:0 8px 35px #0003}.modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.modal pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f6fa;padding:12px;border-radius:8px;font-size:12px}.modal-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px}
+#message{color:var(--red);margin-top:10px}.hidden{display:none!important}footer{padding:20px 0;color:var(--muted);font-size:11px}
 @media(min-width:700px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}.menu{grid-template-columns:repeat(4,minmax(0,1fr))}.record-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
-<header>
- <div class="logo">Kazi<span>Max</span> Kenya</div>
- <button id="logout" class="yellow" style="display:none">Logout</button>
-</header>
-
+<header><div class="logo">Kazi<span>Max</span> Kenya</div><button id="logout" class="yellow" style="display:none">Logout</button></header>
 <section id="login">
- <h2>Administrator Login</h2>
- <p class="small">Authorised KaziMax administrators only.</p>
+ <h2>Administrator Login</h2><p class="small">Authorised KaziMax administrators only.</p>
  <form id="loginForm">
-  <label for="email">Administrator email</label>
-  <input id="email" type="email" autocomplete="username" placeholder="Administrator email" required>
-  <label for="password">Password</label>
-  <input id="password" type="password" autocomplete="current-password" placeholder="Password" required>
+  <label for="email">Administrator email</label><input id="email" type="email" autocomplete="username" placeholder="Administrator email" required>
+  <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password" required>
   <button class="dark" style="width:100%">Login to Dashboard</button>
- </form>
- <p id="message"></p>
+ </form><p id="message"></p>
 </section>
-
-<main id="dashboard">
-<div class="container">
- <div class="topline">
-  <div><h2 style="margin:4px 0">Admin Control Centre</h2><p class="small">Manage KaziMax Kenya from one place.</p></div>
-  <button class="light" id="homeRefresh">↻ Refresh data</button>
- </div>
-
- <div id="overview">
-  <div class="cards">
-   <div class="stat"><h3>Total bookings</h3><div class="number" id="bookingCount">—</div></div>
-   <div class="stat"><h3>Truck owners</h3><div class="number" id="ownerCount">—</div></div>
-   <div class="stat"><h3>Agents</h3><div class="number" id="agentCount">—</div></div>
-   <div class="stat"><h3>Equipment records</h3><div class="number" id="equipmentCount">—</div></div>
-   <div class="stat"><h3>Customers</h3><div class="number" id="userCount">—</div></div>
-   <div class="stat"><h3>Published catalogue items</h3><div class="number" id="catalogueCount">—</div></div>
-   <div class="stat"><h3>Available equipment</h3><div class="number" id="availableCount">—</div></div>
-   <div class="stat"><h3>Pending bookings</h3><div class="number" id="pendingCount">—</div></div>
-  </div>
- </div>
-
- <h3 style="margin-bottom:7px">Management sections</h3>
- <p class="small">Select a box to open its dedicated management area.</p>
+<main id="dashboard"><div class="container">
+ <div class="topline"><div><h2 style="margin:4px 0">Admin Control Centre</h2><p class="small">Manage KaziMax Kenya from one place.</p></div><button class="light" id="homeRefresh">↻ Refresh data</button></div>
+ <div id="overview"><div class="cards">
+  <div class="stat"><h3>Total bookings</h3><div class="number" id="bookingCount">—</div></div>
+  <div class="stat"><h3>Truck owners</h3><div class="number" id="ownerCount">—</div></div>
+  <div class="stat"><h3>Agents</h3><div class="number" id="agentCount">—</div></div>
+  <div class="stat"><h3>Equipment records</h3><div class="number" id="equipmentCount">—</div></div>
+  <div class="stat"><h3>Customers</h3><div class="number" id="userCount">—</div></div>
+  <div class="stat"><h3>Published catalogue items</h3><div class="number" id="catalogueCount">—</div></div>
+  <div class="stat"><h3>Available equipment</h3><div class="number" id="availableCount">—</div></div>
+  <div class="stat"><h3>Pending bookings</h3><div class="number" id="pendingCount">—</div></div>
+ </div></div>
+ <h3 style="margin-bottom:7px">Management sections</h3><p class="small">Select a box to open its dedicated management area.</p>
  <div class="menu" id="menu">
   <button class="menu-card active" data-section="bookings"><div class="menu-icon">📋</div><strong>Bookings</strong><span>Customer requests and job status</span></button>
   <button class="menu-card" data-section="truck_owners"><div class="menu-icon">🚚</div><strong>Truck Owners</strong><span>Owner registrations and details</span></button>
   <button class="menu-card" data-section="agents"><div class="menu-icon">👥</div><strong>Agents</strong><span>Agent registrations</span></button>
-  <button class="menu-card" data-section="equipment"><div class="menu-icon">🚜</div><strong>Equipment</strong><span>Register and manage equipment</span></button>
+  <button class="menu-card" data-section="equipment"><div class="menu-icon">🚜</div><strong>Equipment</strong><span>Register and manage real equipment</span></button>
   <button class="menu-card" data-section="users"><div class="menu-icon">👤</div><strong>Customers / Users</strong><span>Customer accounts</span></button>
   <button class="menu-card" data-section="tracking"><div class="menu-icon">📍</div><strong>Availability & Tracking</strong><span>Equipment and job progress</span></button>
-  <button class="menu-card" data-section="catalogue"><div class="menu-icon">🛍️</div><strong>Catalogue Management</strong><span>Public services and product guides</span></button>
+  <button class="menu-card" data-section="catalogue"><div class="menu-icon">🛍️</div><strong>Catalogue Management</strong><span>Publish or unpublish equipment listings</span></button>
   <button class="menu-card" data-section="database"><div class="menu-icon">🗄️</div><strong>Database Management</strong><span>View, edit and protect records</span></button>
   <button class="menu-card" data-section="finance"><div class="menu-icon">💳</div><strong>Financial Management</strong><span>Reserved for Till integration</span></button>
   <button class="menu-card" data-section="account"><div class="menu-icon">🔐</div><strong>Admin Account</strong><span>Account and security information</span></button>
  </div>
-
  <section class="panel" id="workPanel">
-  <div class="panel-head">
-   <div><h3 id="sectionTitle">Bookings</h3><div class="small" id="sectionDescription">Review customer bookings and update progress.</div></div>
-   <div class="toolbar">
-    <button class="yellow" id="addButton" style="display:none">＋ Add</button>
-    <button class="light" id="refresh">↻ Refresh</button>
-   </div>
+  <div class="panel-head"><div><h3 id="sectionTitle">Bookings</h3><div class="small" id="sectionDescription">Review customer bookings and update progress.</div></div>
+   <div class="toolbar"><button class="yellow" id="addButton" style="display:none">＋ Add equipment</button><button class="light" id="refresh">↻ Refresh</button></div>
   </div>
   <div id="sectionNotice"></div>
-  <div class="notice">Data protection: permanent deletion is disabled in this dashboard. Use status changes to deactivate, cancel, mark inactive or unpublish records. Keep Firestore Security Rules restricted to the administrator.</div>
-  <div id="databasePicker" class="hidden">
-   <label for="collectionSelect">Choose Firestore collection</label>
-   <select id="collectionSelect">
-    <option value="bookings">bookings</option><option value="truck_owners">truck_owners</option>
-    <option value="agents">agents</option><option value="equipment">equipment</option>
-    <option value="users">users</option><option value="catalogue">catalogue</option>
-   </select>
+  <div class="notice">Safety: permanent deletion is disabled. Equipment listings shown in the public catalogue are a limited public copy; owner phone numbers and private customer details are not copied there. Keep Firestore Security Rules restricted to the administrator for private collections.</div>
+  <div id="databasePicker" class="hidden"><label for="collectionSelect">Choose Firestore collection</label>
+   <select id="collectionSelect"><option value="bookings">bookings</option><option value="truck_owners">truck_owners</option><option value="agents">agents</option><option value="equipment">equipment</option><option value="users">users</option><option value="catalogue">catalogue</option></select>
   </div>
   <div id="searchWrap" class="toolbar"><input id="search" placeholder="Search records by name, ID, status or details..."></div>
   <div id="records"><div class="empty">Loading records...</div></div>
- </section>
- <footer>KaziMax Kenya | Administrator Control Centre</footer>
-</div>
-</main>
-
-<div class="modal-backdrop" id="modalBackdrop">
- <div class="modal">
-  <div class="modal-head"><h3 id="modalTitle">Record details</h3><button class="light" id="closeModal" type="button">Close</button></div>
-  <div id="modalBody"></div>
-  <div class="modal-actions" id="modalActions"></div>
- </div>
-</div>
-
+ </section><footer>KaziMax Kenya | Administrator Control Centre</footer>
+</div></main>
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal">
+ <div class="modal-head"><h3 id="modalTitle">Record details</h3><button class="light" id="closeModal" type="button">Close</button></div>
+ <div id="modalBody"></div><div class="modal-actions" id="modalActions"></div>
+</div></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import {getFirestore,collection,getDocs,doc,updateDoc,addDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import {getFirestore,collection,getDocs,doc,updateDoc,addDoc,serverTimestamp,setDoc} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const firebaseConfig={
  apiKey:"AIzaSyDt1rRLwBHV_YQEgDNbBXXhAfwLf07SOKE",
@@ -152,418 +95,245 @@ const firebaseConfig={
  messagingSenderId:"653453085289",
  appId:"1:653453085289:web:33db1229609dcb379130f8"
 };
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getFirestore(app);
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 const ADMIN_UID="R9w6LJsCU8SOCSSAzhNupjO3gyI3";
-
 const $=id=>document.getElementById(id);
-const login=$("login"),dashboard=$("dashboard"),message=$("message");
 let currentSection="bookings",currentCollection="bookings",currentRecords=[];
 
 const sectionInfo={
  bookings:["Bookings","Review customer bookings and update progress."],
  truck_owners:["Truck Owners","Review owner registrations and owner IDs."],
  agents:["Agents","Review agent registrations and contact information."],
- equipment:["Equipment","Register equipment and manage its availability."],
+ equipment:["Equipment","Register real equipment and manage its availability."],
  users:["Customers / Users","Review customer accounts and their records."],
  tracking:["Availability & Tracking","Monitor equipment availability and booking progress."],
- catalogue:["Catalogue Management","Manage the services and guides customers see on the public website."],
+ catalogue:["Catalogue Management","Publish or unpublish real equipment in the customer catalogue."],
  database:["Database Management","Inspect and edit records safely; permanent deletion is disabled."],
  finance:["Financial Management","Reserved for future payment and Till Number integration."],
  account:["Admin Account","Administrator sign-in and access information."]
 };
-
-const safe=v=>{
- if(v===null||v===undefined)return "";
- if(typeof v==="object")return JSON.stringify(v);
- return String(v);
-};
-
-function escapeHTML(v){
- return safe(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-
+const safe=v=>v===null||v===undefined?"":(typeof v==="object"?JSON.stringify(v):String(v));
+function escapeHTML(v){return safe(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function collectionFor(section){
- if(section==="tracking")return "equipment";
+ if(section==="tracking"||section==="catalogue")return "equipment";
  if(section==="database")return currentCollection;
  return section;
 }
-
 async function getRecords(name){
  const snap=await getDocs(collection(db,name));
  return snap.docs.map(d=>({id:d.id,...d.data()}));
 }
-
-function showNotice(text,type="notice"){
- $("sectionNotice").innerHTML=`<div class="${type} notice">${escapeHTML(text)}</div>`;
-}
-
-function clearNotice(){
- $("sectionNotice").innerHTML="";
-}
+function showNotice(text,type="notice"){$("sectionNotice").innerHTML=`<div class="${type} notice">${escapeHTML(text)}</div>`;}
+function clearNotice(){$("sectionNotice").innerHTML="";}
 
 $("loginForm").addEventListener("submit",async e=>{
- e.preventDefault();
- message.textContent="Signing in...";
- try{
-  await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
- }catch(err){
-  message.textContent="Login failed: "+err.message;
- }
+ e.preventDefault();$("message").textContent="Signing in...";
+ try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);}
+ catch(err){$("message").textContent="Login failed: "+err.message;}
 });
-
 onAuthStateChanged(auth,async user=>{
- if(!user){
-  login.style.display="block";
-  dashboard.style.display="none";
-  $("logout").style.display="none";
-  return;
- }
-
- if(user.uid!==ADMIN_UID){
-  await signOut(auth);
-  message.textContent="Access denied. Administrator only.";
-  return;
- }
-
- login.style.display="none";
- dashboard.style.display="block";
- $("logout").style.display="block";
- await loadOverview();
- await loadSection(currentSection);
+ if(!user){$("login").style.display="block";$("dashboard").style.display="none";$("logout").style.display="none";return;}
+ if(user.uid!==ADMIN_UID){await signOut(auth);$("message").textContent="Access denied. Administrator only.";return;}
+ $("login").style.display="none";$("dashboard").style.display="block";$("logout").style.display="block";
+ await loadOverview();await loadSection(currentSection);
 });
-
 $("logout").addEventListener("click",()=>signOut(auth));
-
 async function loadOverview(){
  try{
-  const [b,o,a,e,u,c]=await Promise.all(
-   ["bookings","truck_owners","agents","equipment","users","catalogue"].map(getRecords)
-  );
-
-  $("bookingCount").textContent=b.length;
-  $("ownerCount").textContent=o.length;
-  $("agentCount").textContent=a.length;
-  $("equipmentCount").textContent=e.length;
-  $("userCount").textContent=u.length;
-  $("catalogueCount").textContent=c.filter(x=>x.published===true).length;
-  $("availableCount").textContent=e.filter(
-   x=>String(x.availability||x.status||"").toLowerCase()==="available"
-  ).length;
-  $("pendingCount").textContent=b.filter(
-   x=>String(x.status||"pending").toLowerCase()==="pending"
-  ).length;
- }catch(err){
-  showNotice("Some overview figures could not be loaded: "+err.message,"error-note");
- }
+  const [b,o,a,e,u]=await Promise.all(["bookings","truck_owners","agents","equipment","users"].map(getRecords));
+  $("bookingCount").textContent=b.length;$("ownerCount").textContent=o.length;$("agentCount").textContent=a.length;
+  $("equipmentCount").textContent=e.length;$("userCount").textContent=u.length;
+  $("catalogueCount").textContent=e.filter(x=>x.Published===true).length;
+  $("availableCount").textContent=e.filter(x=>String(x.Status||"").toLowerCase()==="available").length;
+  $("pendingCount").textContent=b.filter(x=>String(x.status||x.Status||"pending").toLowerCase()==="pending").length;
+ }catch(err){showNotice("Some overview figures could not be loaded: "+err.message,"error-note");}
 }
-
 async function loadSection(section){
- currentSection=section;
- clearNotice();
-
- $("sectionTitle").textContent=sectionInfo[section][0];
- $("sectionDescription").textContent=sectionInfo[section][1];
-
- document.querySelectorAll(".menu-card").forEach(b=>
-  b.classList.toggle("active",b.dataset.section===section)
- );
-
- $("search").value="";
- $("records").innerHTML='<div class="empty">Loading...</div>';
-
+ currentSection=section;clearNotice();
+ $("sectionTitle").textContent=sectionInfo[section][0];$("sectionDescription").textContent=sectionInfo[section][1];
+ document.querySelectorAll(".menu-card").forEach(b=>b.classList.toggle("active",b.dataset.section===section));
+ $("search").value="";$("records").innerHTML='<div class="empty">Loading...</div>';
  $("databasePicker").classList.toggle("hidden",section!=="database");
  $("searchWrap").classList.toggle("hidden",["finance","account"].includes(section));
- $("addButton").style.display=["equipment","catalogue"].includes(section)?"inline-block":"none";
-
+ $("addButton").style.display=section==="equipment"?"inline-block":"none";
  if(section==="finance"){
-  $("records").innerHTML='<div class="empty"><h3>Financial Management is reserved for a later stage.</h3><p>We will activate payments, M-PESA Till integration, revenue, expenses, commissions and financial reports after the KaziMax Till Number and payment integration are ready.</p></div>';
-  return;
+  $("records").innerHTML='<div class="empty"><h3>Financial Management is reserved for a later stage.</h3><p>Payments, M-PESA Till integration, revenue, expenses, commissions and reports can be activated when payment integration is ready.</p></div>';return;
  }
-
  if(section==="account"){
-  $("records").innerHTML=`<div class="record"><div class="record-title">Administrator account</div><p class="small">Signed in as: ${escapeHTML(auth.currentUser?.email||"Administrator")}</p><p class="small">Authorised administrator UID: ${escapeHTML(ADMIN_UID)}</p><p class="small">Use Logout in the top bar to end this session.</p></div>`;
-  return;
+  $("records").innerHTML=`<div class="record"><div class="record-title">Administrator account</div><p class="small">Signed in as: ${escapeHTML(auth.currentUser?.email||"Administrator")}</p><p class="small">Authorised administrator UID: ${escapeHTML(ADMIN_UID)}</p><p class="small">Use Logout in the top bar to end this session.</p></div>`;return;
  }
-
- if(section==="database"){
-  currentCollection=$("collectionSelect").value;
- }
-
+ if(section==="database")currentCollection=$("collectionSelect").value;
  await fetchAndRender();
 }
-
 async function fetchAndRender(){
- const name=collectionFor(currentSection);
- $("records").innerHTML='<div class="empty">Loading records...</div>';
-
- try{
-  currentRecords=await getRecords(name);
-  renderRecords();
- }catch(err){
-  $("records").innerHTML=`<div class="empty">Could not load ${escapeHTML(name)}: ${escapeHTML(err.message)}</div>`;
- }
+ const name=collectionFor(currentSection);$("records").innerHTML='<div class="empty">Loading records...</div>';
+ try{currentRecords=await getRecords(name);renderRecords();}
+ catch(err){$("records").innerHTML=`<div class="empty">Could not load ${escapeHTML(name)}: ${escapeHTML(err.message)}</div>`;}
 }
-
+function getTitle(r){
+ return r.Equipment_name||r.name||r.fullName||r.Full_name||r.businessName||r.Business_name||r.serviceName||r.title||r.id;
+}
 function scalarEntries(record){
- return Object.entries(record)
-  .filter(([k,v])=>k!=="id"&&(v===null||["string","number","boolean"].includes(typeof v)))
-  .slice(0,8);
+ return Object.entries(record).filter(([k,v])=>k!=="id"&&(v===null||["string","number","boolean"].includes(typeof v))).slice(0,10);
 }
-
 function renderRecords(){
  const term=$("search").value.trim().toLowerCase();
  let rows=currentRecords.filter(r=>JSON.stringify(r).toLowerCase().includes(term));
-
- if(!rows.length){
-  $("records").innerHTML='<div class="empty">No records found in this collection.</div>';
-  return;
- }
-
+ if(currentSection==="catalogue")rows=rows.filter(r=>r.Published===true);
+ if(!rows.length){$("records").innerHTML='<div class="empty">No records found in this collection.</div>';return;}
  $("records").innerHTML='<div class="record-grid">'+rows.map(r=>{
-  const title=r.name||r.fullName||r.businessName||r.serviceName||r.title||r.id;
-
-  const fields=scalarEntries(r).map(([k,v])=>
-   `<div class="field"><b>${escapeHTML(k)}</b>${escapeHTML(v)}</div>`
-  ).join("");
-
-  return `<article class="record">
-   <div class="record-title">${escapeHTML(title)}</div>
-   <div class="small">Document ID: ${escapeHTML(r.id)}</div>
-   <div class="record-fields">${fields}</div>
-   <div class="actions">
-    <button class="light" data-action="view" data-id="${escapeHTML(r.id)}">View</button>
-    <button class="yellow" data-action="edit" data-id="${escapeHTML(r.id)}">Edit</button>
-    <button class="green" data-action="status" data-id="${escapeHTML(r.id)}">Update status</button>
-   </div>
-  </article>`;
+  const title=getTitle(r);
+  const fields=scalarEntries(r).map(([k,v])=>`<div class="field"><b>${escapeHTML(k)}</b>${escapeHTML(v)}</div>`).join("");
+  const pubButton=(currentSection==="equipment"||currentSection==="catalogue")?`<button class="green" data-action="publish" data-id="${escapeHTML(r.id)}">${r.Published===true?"Unpublish":"Publish"}</button>`:"";
+  const statusButton=["equipment","tracking","bookings"].includes(currentSection)?`<button class="green" data-action="status" data-id="${escapeHTML(r.id)}">Update status</button>`:"";
+  return `<article class="record"><div class="record-title">${escapeHTML(title)}</div>
+   <div class="small">Document ID: ${escapeHTML(r.id)}</div><div class="record-fields">${fields}</div>
+   <div class="actions"><button class="light" data-action="view" data-id="${escapeHTML(r.id)}">View</button>
+   <button class="yellow" data-action="edit" data-id="${escapeHTML(r.id)}">Edit</button>${statusButton}${pubButton}</div></article>`;
  }).join("")+'</div>';
 }
-
 function openModal(title,body,actions=[]){
- $("modalTitle").textContent=title;
- $("modalBody").innerHTML=body;
- $("modalActions").innerHTML=actions.join("");
- $("modalBackdrop").style.display="block";
+ $("modalTitle").textContent=title;$("modalBody").innerHTML=body;$("modalActions").innerHTML=actions.join("");$("modalBackdrop").style.display="block";
 }
-
-function closeModal(){
- $("modalBackdrop").style.display="none";
-}
-
+function closeModal(){$("modalBackdrop").style.display="none";}
 $("closeModal").addEventListener("click",closeModal);
-
-$("modalBackdrop").addEventListener("click",e=>{
- if(e.target===$("modalBackdrop"))closeModal();
-});
-
-function findRecord(id){
- return currentRecords.find(r=>r.id===id);
-}
-
+$("modalBackdrop").addEventListener("click",e=>{if(e.target===$("modalBackdrop"))closeModal();});
+function findRecord(id){return currentRecords.find(r=>r.id===id);}
 function showRecord(record){
- openModal(
-  "Document details",
-  `<p class="small">Collection: ${escapeHTML(collectionFor(currentSection))}</p>
-   <p class="small">Document ID: ${escapeHTML(record.id)}</p>
-   <pre>${escapeHTML(JSON.stringify(record,null,2))}</pre>`
- );
+ openModal("Document details",`<p class="small">Collection: ${escapeHTML(collectionFor(currentSection))}</p><p class="small">Document ID: ${escapeHTML(record.id)}</p><pre>${escapeHTML(JSON.stringify(record,null,2))}</pre>`);
 }
-
+function publicListing(record){
+ // Deliberately excludes owner names, owner IDs, phone numbers and other private fields.
+ return {
+  equipmentId:record.Equipment_id||record.id,
+  name:record.Equipment_name||"",
+  category:record.Equipment_type||"",
+  description:record.Description||"",
+  location:record.Location||"",
+  county:record.County||"",
+  capacity:record.Capacity||"",
+  rate:record.Rate??"",
+  unit:record.Unit||"",
+  imageUrl:record.Image_url||"",
+  availability:record.Status||"Unavailable",
+  status:record.Status||"Unavailable",
+  published:record.Published===true,
+  updatedAt:serverTimestamp()
+ };
+}
+async function syncPublicListing(record){
+ // catalogue is a public-safe projection; equipment remains the master record.
+ await setDoc(doc(db,"catalogue",record.id),publicListing(record));
+}
 function editRecord(record){
- const editable={...record};
- delete editable.id;
-
- openModal(
-  "Edit document",
-  `<p class="small">Edit the document fields below. Keep valid JSON syntax. Do not change fields you do not understand.</p>
-   <textarea id="jsonEditor" spellcheck="false">${escapeHTML(JSON.stringify(editable,null,2))}</textarea>
-   <p class="small">The document ID is kept separately and will not be changed.</p>`,
-  [
-   `<button class="light" id="cancelEdit">Cancel</button>`,
-   `<button class="yellow" id="saveEdit">Save changes</button>`
-  ]
- );
-
+ const editable={...record};delete editable.id;
+ openModal("Edit document",`<p class="small">Edit the fields below using valid JSON. Equipment fields keep their existing Firestore names and capitalisation.</p><textarea id="jsonEditor" spellcheck="false">${escapeHTML(JSON.stringify(editable,null,2))}</textarea><p class="small">The document ID is kept separately.</p>`,[
+  `<button class="light" id="cancelEdit">Cancel</button>`,`<button class="yellow" id="saveEdit">Save changes</button>`
+ ]);
  $("cancelEdit").onclick=closeModal;
-
  $("saveEdit").onclick=async()=>{
   try{
    const data=JSON.parse($("jsonEditor").value);
-
-   if(!data||Array.isArray(data)||typeof data!=="object"){
-    throw new Error("Enter a JSON object.");
-   }
-
+   if(!data||Array.isArray(data)||typeof data!=="object")throw new Error("Enter a JSON object.");
    delete data.id;
-
-   await updateDoc(
-    doc(db,collectionFor(currentSection),record.id),
-    data
-   );
-
-   closeModal();
-   showNotice("Document updated successfully.","success-note");
-   await fetchAndRender();
-   await loadOverview();
-
-  }catch(err){
-   alert("Could not save changes: "+err.message);
-  }
+   if(currentSection==="equipment"||currentSection==="tracking"){
+    data.Updated_at=serverTimestamp();
+    await updateDoc(doc(db,"equipment",record.id),data);
+    const updated={...record,...data};
+    if(updated.Published===true)await syncPublicListing(updated);
+    else if(record.Published===true)await syncPublicListing({...updated,Published:false});
+   }else{
+    await updateDoc(doc(db,collectionFor(currentSection),record.id),data);
+   }
+   closeModal();showNotice("Document updated successfully.","success-note");await fetchAndRender();await loadOverview();
+  }catch(err){alert("Could not save changes: "+err.message);}
  };
 }
-
 async function updateStatus(record){
  const isEquipment=currentSection==="equipment"||currentSection==="tracking";
- const isCatalogue=currentSection==="catalogue";
-
- const field=isEquipment?"availability":(isCatalogue?"published":"status");
-
- const old=isCatalogue
-  ?String(record.published===true)
-  :String(record[field]||"Pending");
-
- const guidance=isCatalogue
-  ?"Enter true to publish or false to unpublish."
-  :(isEquipment
-   ?"Suggested values: Available, Booked, In use, Under maintenance, Inactive."
-   :(currentSection==="bookings"
-    ?"Suggested values: Pending, Confirmed, In progress, Completed, Cancelled."
-    :"Suggested values: Active, Inactive, Suspended, Archived."));
-
- const value=prompt(guidance,old);
-
+ const field=isEquipment?"Status":"status";
+ const old=record[field]||"Pending";
+ const guidance=isEquipment
+  ?"Use one of: Available, Reserved, Booked, Under Maintenance, Inactive."
+  :"Use one of: Pending, Confirmed, In Progress, Completed, Cancelled.";
+ const value=prompt(guidance,String(old));
  if(value===null||!value.trim())return;
-
+ const allowed=isEquipment
+  ?["available","reserved","booked","under maintenance","inactive"]
+  :["pending","confirmed","in progress","completed","cancelled"];
+ if(!allowed.includes(value.trim().toLowerCase())){alert("Please use one of the suggested status values.");return;}
  try{
-  let nextValue=value.trim();
-
-  if(isCatalogue){
-   if(!["true","false"].includes(nextValue.toLowerCase())){
-    throw new Error("Enter true or false.");
-   }
-   nextValue=nextValue.toLowerCase()==="true";
-  }
-
-  await updateDoc(
-   doc(db,collectionFor(currentSection),record.id),
-   {[field]:nextValue,updatedAt:serverTimestamp()}
-  );
-
-  showNotice(
-   isCatalogue
-    ?(nextValue?"Catalogue item published.":"Catalogue item unpublished.")
-    :"Status updated successfully.",
-   "success-note"
-  );
-
-  await fetchAndRender();
-  await loadOverview();
-
- }catch(err){
-  alert("Status update failed: "+err.message);
- }
+  const next=value.trim();
+  const update=isEquipment?{Status:next,Updated_at:serverTimestamp()}:{status:next,updatedAt:serverTimestamp()};
+  await updateDoc(doc(db,collectionFor(currentSection),record.id),update);
+  if(isEquipment&&record.Published===true)await syncPublicListing({...record,Status:next});
+  showNotice("Status updated successfully.","success-note");await fetchAndRender();await loadOverview();
+ }catch(err){alert("Status update failed: "+err.message);}
 }
-
+async function togglePublished(record){
+ const next=record.Published!==true;
+ const message=next
+  ?"Publish this equipment listing? Only public listing details (not owner phone numbers) will be copied to the catalogue."
+  :"Unpublish this listing? It will no longer appear in the public catalogue.";
+ if(!confirm(message))return;
+ try{
+  await updateDoc(doc(db,"equipment",record.id),{Published:next,Updated_at:serverTimestamp()});
+  await syncPublicListing({...record,Published:next});
+  showNotice(next?"Equipment published to the catalogue.":"Equipment unpublished from the catalogue.","success-note");
+  await fetchAndRender();await loadOverview();
+ }catch(err){alert("Publication update failed: "+err.message+". Check that the administrator has permission to write to both equipment and catalogue collections.");}
+}
 $("records").addEventListener("click",async e=>{
- const btn=e.target.closest("[data-action]");
- if(!btn)return;
-
- const record=findRecord(btn.dataset.id);
- if(!record)return;
-
+ const btn=e.target.closest("[data-action]");if(!btn)return;
+ const record=findRecord(btn.dataset.id);if(!record)return;
  if(btn.dataset.action==="view")showRecord(record);
  if(btn.dataset.action==="edit")editRecord(record);
  if(btn.dataset.action==="status")await updateStatus(record);
+ if(btn.dataset.action==="publish")await togglePublished(record);
 });
-
-function addDocument(section){
- const template=section==="catalogue"?{
-  name:"",
-  category:"",
-  description:"",
-  uses:"",
-  requirements:"",
-  price:"",
-  unit:"",
-  availability:"Available",
-  coverage:"",
-  faqs:[],
-  imageUrl:"",
-  published:false
- }:{
-  name:"",
-  category:"",
-  type:"",
-  ownerId:"",
-  ownerName:"",
-  location:"",
-  description:"",
-  imageUrl:"",
-  availability:"Available"
+function addEquipment(){
+ const template={
+  Equipment_id:"(generated automatically after saving)",
+  Equipment_name:"",
+  Equipment_type:"",
+  Capacity:"",
+  County:"",
+  Location:"",
+  Description:"",
+  Image_url:"",
+  Owner_name:"",
+  Owners_id:"",
+  Owner_phone_number:"",
+  Rate:"",
+  Unit:"",
+  Status:"Available",
+  Published:false
  };
-
- openModal(
-  section==="catalogue"?"Add catalogue item":"Register equipment",
-  `<p class="small">Enter a valid JSON object.</p>
-   <textarea id="jsonEditor" spellcheck="false">${escapeHTML(JSON.stringify(template,null,2))}</textarea>`,
-  [
-   `<button class="light" id="cancelEdit">Cancel</button>`,
-   `<button class="yellow" id="saveEdit">Save record</button>`
-  ]
- );
-
+ openModal("Register equipment",`<p class="small">Use the exact field names shown. Add a real image URL and accurate equipment details. New equipment is not public until you publish it.</p><textarea id="jsonEditor" spellcheck="false">${escapeHTML(JSON.stringify(template,null,2))}</textarea>`,[
+  `<button class="light" id="cancelEdit">Cancel</button>`,`<button class="yellow" id="saveEdit">Save equipment</button>`
+ ]);
  $("cancelEdit").onclick=closeModal;
-
  $("saveEdit").onclick=async()=>{
   try{
    const data=JSON.parse($("jsonEditor").value);
-
-   if(!data||Array.isArray(data)||typeof data!=="object"){
-    throw new Error("Enter a JSON object.");
-   }
-
-   if(!data.name){
-    throw new Error("Please enter a name.");
-   }
-
-   data.createdAt=serverTimestamp();
-
-   const ref=await addDoc(collection(db,section),data);
-
-   closeModal();
-   showNotice("Record added. Document ID: "+ref.id,"success-note");
-   await fetchAndRender();
-   await loadOverview();
-
-  }catch(err){
-   alert("Could not add record: "+err.message);
-  }
+   if(!data||Array.isArray(data)||typeof data!=="object")throw new Error("Enter a JSON object.");
+   if(!String(data.Equipment_name||"").trim())throw new Error("Enter Equipment_name.");
+   if(!String(data.Equipment_type||"").trim())throw new Error("Enter Equipment_type.");
+   delete data.id;data.Created_at=serverTimestamp();data.Updated_at=serverTimestamp();data.Published=false;
+   const ref=await addDoc(collection(db,"equipment"),data);
+   await updateDoc(doc(db,"equipment",ref.id),{Equipment_id:"KM-EQP-"+ref.id.slice(0,8).toUpperCase()});
+   closeModal();showNotice("Equipment registered. It is private until you publish it. Document ID: "+ref.id,"success-note");
+   await fetchAndRender();await loadOverview();
+  }catch(err){alert("Could not register equipment: "+err.message);}
  };
 }
-
-$("addButton").addEventListener("click",()=>addDocument(currentSection));
+$("addButton").addEventListener("click",addEquipment);
 $("search").addEventListener("input",renderRecords);
-
-$("refresh").addEventListener("click",async()=>{
- await fetchAndRender();
- await loadOverview();
-});
-
-$("homeRefresh").addEventListener("click",async()=>{
- await loadOverview();
- await fetchAndRender();
-});
-
-document.querySelectorAll(".menu-card").forEach(btn=>
- btn.addEventListener("click",()=>loadSection(btn.dataset.section))
-);
-
-$("collectionSelect").addEventListener("change",async()=>{
- currentCollection=$("collectionSelect").value;
- await fetchAndRender();
-});
+$("refresh").addEventListener("click",async()=>{await fetchAndRender();await loadOverview();});
+$("homeRefresh").addEventListener("click",async()=>{await loadOverview();await fetchAndRender();});
+document.querySelectorAll(".menu-card").forEach(btn=>btn.addEventListener("click",()=>loadSection(btn.dataset.section)));
+$("collectionSelect").addEventListener("change",async()=>{currentCollection=$("collectionSelect").value;await fetchAndRender();});
 </script>
 </body>
 </html>
+
