@@ -1,3 +1,4 @@
+
 /* =========================================
    KAZIMAX KENYA
    FIREBASE + WEBSITE + LIVE CATALOGUE
@@ -5,7 +6,7 @@
    ========================================= */
 
 import { initializeApp } from
-  "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+"https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
 import {
   getFirestore,
@@ -16,7 +17,7 @@ import {
   where,
   serverTimestamp
 } from
-  "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+"https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 
 /* 1. FIREBASE CONFIGURATION */
@@ -30,16 +31,13 @@ const firebaseConfig = {
   appId: "1:653453085289:web:33db1229609dcb379130f8"
 };
 
-
-/* 2. INITIALIZE FIREBASE */
-
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
 const WHATSAPP_NUMBER = "254742592419";
 
 
-/* 3. GENERAL HELPERS */
+/* 2. GENERAL HELPERS */
 
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, character => ({
@@ -57,25 +55,30 @@ function safeImageURL(value) {
   try {
     const url = new URL(value, window.location.href);
 
-    if (
-      url.protocol === "https:" ||
-      url.protocol === "http:"
-    ) {
+    if (url.protocol === "https:" || url.protocol === "http:") {
       return url.href;
     }
   } catch (error) {
-    console.warn("Invalid catalogue image URL:", error);
+    console.warn("Invalid image URL:", error);
   }
 
   return "";
 }
 
+function toList(value) {
+  if (Array.isArray(value)) return value;
 
-/* 4. WEBSITE FUNCTIONALITY */
+  if (typeof value === "string" && value.trim()) {
+    return value.split(/\n|,/).map(v => v.trim()).filter(Boolean);
+  }
+
+  return [];
+}
+
+
+/* 3. START WEBSITE */
 
 document.addEventListener("DOMContentLoaded", function () {
-
-  /* COPYRIGHT YEAR */
 
   const currentYear = document.getElementById("currentYear");
 
@@ -84,7 +87,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
 
-  /* MOBILE NAVIGATION */
+  /* 4. MOBILE NAVIGATION */
 
   const menuToggle = document.getElementById("menuToggle");
   const mainNav = document.getElementById("mainNav");
@@ -109,7 +112,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (menuToggle && mainNav) {
 
-    menuToggle.addEventListener("click", function () {
+    menuToggle.setAttribute("aria-expanded", "false");
+
+    menuToggle.addEventListener("click", function (event) {
+      event.stopPropagation();
+
       if (mainNav.classList.contains("open")) {
         closeMenu();
       } else {
@@ -117,8 +124,10 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     });
 
-    mainNav.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", closeMenu);
+    mainNav.addEventListener("click", function (event) {
+      if (event.target.closest("a")) {
+        closeMenu();
+      }
     });
 
     document.addEventListener("keydown", function (event) {
@@ -133,10 +142,56 @@ document.addEventListener("DOMContentLoaded", function () {
         closeMenu();
       }
     });
+
+  } else {
+    console.error("Mobile menu elements not found.");
   }
 
 
-  /* 5. REGISTRATION PANELS */
+  /* 5. MOBILE MENU DISPLAY STYLES */
+
+  const menuStyles = document.createElement("style");
+
+  menuStyles.textContent = `
+    @media (max-width: 768px) {
+
+      #mainNav:not(.open) {
+        display: none !important;
+      }
+
+      #mainNav.open {
+        display: flex !important;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        z-index: 9998;
+        background: #071f46;
+        padding: 15px;
+        gap: 12px;
+        max-height: 80vh;
+        overflow-y: auto;
+        box-shadow: 0 8px 18px #00000030;
+      }
+
+      #mainNav.open a {
+        display: block;
+        padding: 11px 10px;
+        color: white;
+        text-decoration: none;
+      }
+
+      .site-header {
+        position: relative;
+      }
+    }
+  `;
+
+  document.head.appendChild(menuStyles);
+
+
+  /* 6. REGISTRATION PANELS */
 
   const registrationButtons =
     document.querySelectorAll("[data-open]");
@@ -146,12 +201,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function closeAllRegistrationPanels() {
     document.querySelectorAll(".registration-panel")
-      .forEach(function (panel) {
+      .forEach(panel => {
         panel.hidden = true;
       });
   }
 
-  registrationButtons.forEach(function (button) {
+  registrationButtons.forEach(button => {
 
     button.addEventListener("click", function () {
 
@@ -175,7 +230,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  closeButtons.forEach(function (button) {
+  closeButtons.forEach(button => {
 
     button.addEventListener("click", function () {
 
@@ -186,29 +241,23 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
 
-  /* 6. FORM DATA */
+  /* 7. FORM HELPERS */
 
   function collectFormData(form) {
-
     const formData = new FormData(form);
     const data = {};
 
-    formData.forEach(function (value, key) {
+    formData.forEach((value, key) => {
       data[key] = String(value).trim();
     });
 
     return data;
   }
 
-
-  /* 7. WHATSAPP MESSAGE */
-
   function formatMessage(title, data) {
-
     let message = title + "\n\n";
 
-    Object.keys(data).forEach(function (key) {
-
+    Object.keys(data).forEach(key => {
       if (data[key]) {
         message += key + ": " + data[key] + "\n";
       }
@@ -220,7 +269,6 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function sendToWhatsApp(message) {
-
     const whatsappURL =
       "https://wa.me/" +
       WHATSAPP_NUMBER +
@@ -231,7 +279,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
 
-  /* 8. SAVE TO FIRESTORE */
+  /* 8. FIRESTORE SAVE */
 
   async function saveToFirestore(collectionName, data) {
 
@@ -256,7 +304,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
 
-  /* 9. PROCESS FORM SUBMISSION */
+  /* 9. PROCESS FORM */
 
   async function processForm(
     form,
@@ -268,18 +316,25 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!form.reportValidity()) return;
 
     const submitButton = form.querySelector(
-      'button[type="submit"]'
+      'button[type="submit"], input[type="submit"]'
     );
 
     const originalText = submitButton
-      ? submitButton.textContent
+      ? (submitButton.tagName === "INPUT"
+          ? submitButton.value
+          : submitButton.textContent)
       : "";
 
     try {
 
       if (submitButton) {
         submitButton.disabled = true;
-        submitButton.textContent = "Saving request...";
+
+        if (submitButton.tagName === "INPUT") {
+          submitButton.value = "Saving request...";
+        } else {
+          submitButton.textContent = "Saving request...";
+        }
       }
 
       const data = collectFormData(form);
@@ -295,19 +350,16 @@ document.addEventListener("DOMContentLoaded", function () {
         "\n\nWhatsApp will now open."
       );
 
-      const message = formatMessage(
-        messageTitle,
-        messageData(data)
+      sendToWhatsApp(
+        formatMessage(messageTitle, messageData(data))
       );
-
-      sendToWhatsApp(message);
 
     } catch (error) {
 
       console.error("KAZIMAX FIRESTORE ERROR:", error);
 
       alert(
-        "Your information could not be saved to KaziMax.\n\n" +
+        "Your information could not be saved.\n\n" +
         "Error: " + error.message +
         "\n\nPlease try again."
       );
@@ -316,39 +368,39 @@ document.addEventListener("DOMContentLoaded", function () {
 
       if (submitButton) {
         submitButton.disabled = false;
-        submitButton.textContent = originalText;
+
+        if (submitButton.tagName === "INPUT") {
+          submitButton.value = originalText;
+        } else {
+          submitButton.textContent = originalText;
+        }
       }
     }
   }
 
 
-  /* 10. CUSTOMER BOOKING */
+  /* 10. CUSTOMER BOOKINGS */
 
   const bookingForm = document.getElementById("bookingForm");
 
   if (bookingForm) {
 
     bookingForm.addEventListener("submit", async function (event) {
-
       event.preventDefault();
 
       await processForm(
         bookingForm,
         "bookings",
         "NEW KAZIMAX SERVICE BOOKING REQUEST",
-        function (data) {
-
-          return {
-            "Full Name": data.name,
-            "Phone Number": data.phone,
-            "Service Required": data.service,
-            "Job Location": data.location,
-            "Preferred Date": data.date,
-            "Duration / Quantity": data.duration,
-            "Additional Details": data.details
-          };
-
-        }
+        data => ({
+          "Full Name": data.name,
+          "Phone Number": data.phone,
+          "Service Required": data.service,
+          "Job Location": data.location,
+          "Preferred Date": data.date,
+          "Duration / Quantity": data.duration,
+          "Additional Details": data.details
+        })
       );
     });
   }
@@ -361,27 +413,22 @@ document.addEventListener("DOMContentLoaded", function () {
   if (providerForm) {
 
     providerForm.addEventListener("submit", async function (event) {
-
       event.preventDefault();
 
       await processForm(
         providerForm,
         "truck_owners",
         "NEW KAZIMAX TRUCK / MACHINERY OWNER REGISTRATION",
-        function (data) {
-
-          return {
-            "Full Name": data.name,
-            "Business Name": data.business,
-            "Email Address": data.email,
-            "Phone Number": data.phone,
-            "Equipment / Vehicle": data.equipment,
-            "Town of Operation": data.location,
-            "Preferred Communication": data.communication,
-            "Additional Information": data.details
-          };
-
-        }
+        data => ({
+          "Full Name": data.name,
+          "Business Name": data.business,
+          "Email Address": data.email,
+          "Phone Number": data.phone,
+          "Equipment / Vehicle": data.equipment,
+          "Town of Operation": data.location,
+          "Preferred Communication": data.communication,
+          "Additional Information": data.details
+        })
       );
     });
   }
@@ -394,33 +441,28 @@ document.addEventListener("DOMContentLoaded", function () {
   if (workerForm) {
 
     workerForm.addEventListener("submit", async function (event) {
-
       event.preventDefault();
 
       await processForm(
         workerForm,
         "agents",
         "NEW KAZIMAX AGENT REGISTRATION",
-        function (data) {
-
-          return {
-            "Full Name": data.name,
-            "Phone Number": data.phone,
-            "County": data.county,
-            "Sub-county": data.subcounty,
-            "Village / Area": data.location,
-            "Age": data.age,
-            "Experience / Additional Information": data.details
-          };
-
-        }
+        data => ({
+          "Full Name": data.name,
+          "Phone Number": data.phone,
+          "County": data.county,
+          "Sub-county": data.subcounty,
+          "Village / Area": data.village || data.location,
+          "Age": data.age,
+          "Additional Information": data.details
+        })
       );
     });
   }
 
 
   /* =========================================
-     13. KAZIMAX LIVE CATALOGUE
+     13. LIVE KAZIMAX CATALOGUE
      ========================================= */
 
   const servicesSection = document.getElementById("services");
@@ -429,8 +471,6 @@ document.addEventListener("DOMContentLoaded", function () {
     console.error("Services section was not found.");
     return;
   }
-
-  // Create catalogue section automatically.
 
   const catalogueSection = document.createElement("section");
 
@@ -442,10 +482,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
       <div class="catalogue-banner">
 
-        <span class="catalogue-brand">KAZIMAX KENYA CATALOGUE</span>
+        <span class="catalogue-brand">
+          KAZIMAX KENYA CATALOGUE
+        </span>
 
         <h2>Book from home.</h2>
-
         <h2>Book from wherever you are.</h2>
 
         <div class="catalogue-divider"></div>
@@ -462,7 +503,7 @@ document.addEventListener("DOMContentLoaded", function () {
         <span class="eyebrow">EXPLORE OUR SERVICES</span>
         <h2>What Do You Need Today?</h2>
         <p>
-          Browse our available services, understand what each one offers
+          Browse our services, understand what each one offers
           and send your booking request.
         </p>
       </div>
@@ -477,7 +518,9 @@ document.addEventListener("DOMContentLoaded", function () {
       </div>
 
       <div class="catalogue-filters" id="catalogueFilters">
-        <button type="button" class="catalogue-filter active" data-category="all">
+        <button type="button"
+          class="catalogue-filter active"
+          data-category="all">
           All services
         </button>
       </div>
@@ -496,15 +539,13 @@ document.addEventListener("DOMContentLoaded", function () {
     </div>
   `;
 
-  // Insert before the existing services section.
-
   servicesSection.parentNode.insertBefore(
     catalogueSection,
     servicesSection
   );
 
 
-  // Add catalogue link to existing navigation.
+  /* 14. CATALOGUE NAVIGATION LINK */
 
   if (mainNav && !mainNav.querySelector('[href="#catalogue"]')) {
 
@@ -513,23 +554,23 @@ document.addEventListener("DOMContentLoaded", function () {
     catalogueLink.href = "#catalogue";
     catalogueLink.textContent = "Catalogue";
 
-    const servicesLink = mainNav.querySelector('[href="#services"]');
+    const servicesLink =
+      mainNav.querySelector('[href="#services"]');
 
     if (servicesLink) {
       mainNav.insertBefore(catalogueLink, servicesLink);
     } else {
       mainNav.appendChild(catalogueLink);
     }
-
-    catalogueLink.addEventListener("click", closeMenu);
   }
 
 
-  /* CATALOGUE STYLES */
+  /* 15. CATALOGUE STYLES */
 
   const catalogueStyles = document.createElement("style");
 
   catalogueStyles.textContent = `
+
     .catalogue-banner {
       background: #071f46;
       color: white;
@@ -557,10 +598,6 @@ document.addEventListener("DOMContentLoaded", function () {
       line-height: 1.5;
     }
 
-    .catalogue-banner p {
-      margin-bottom: 0;
-    }
-
     .catalogue-divider {
       height: 3px;
       width: 70px;
@@ -575,6 +612,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     .catalogue-search input {
       width: 100%;
+      box-sizing: border-box;
       padding: 14px;
       border: 1px solid #d5dce6;
       border-radius: 8px;
@@ -601,7 +639,6 @@ document.addEventListener("DOMContentLoaded", function () {
     .catalogue-filter.active {
       background: #071f46;
       color: white;
-      border-color: #071f46;
     }
 
     .catalogue-grid {
@@ -634,14 +671,13 @@ document.addEventListener("DOMContentLoaded", function () {
     .catalogue-card h3 {
       color: #071f46;
       font-size: 15px;
-      margin: 4px 0 8px;
+      margin: 8px 0;
     }
 
     .catalogue-card p {
       color: #64748b;
       font-size: 12px;
       line-height: 1.5;
-      margin: 6px 0;
     }
 
     .catalogue-category {
@@ -656,7 +692,6 @@ document.addEventListener("DOMContentLoaded", function () {
     .catalogue-price {
       color: #087443;
       font-weight: bold;
-      margin: 9px 0;
       font-size: 13px;
     }
 
@@ -732,23 +767,35 @@ document.addEventListener("DOMContentLoaded", function () {
       color: #071f46;
     }
 
-    .catalogue-detail-box p {
+    .catalogue-detail-box p,
+    .catalogue-detail-box li {
       line-height: 1.6;
       font-size: 14px;
-    }
-
-    .catalogue-detail-box li {
-      margin-bottom: 7px;
-      font-size: 13px;
     }
 
     .catalogue-detail-close {
       float: right;
       background: #edf2f8;
       color: #071f46;
+      border: none;
+      padding: 9px 13px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .catalogue-detail-book {
+      background: #f5bd28;
+      color: #071f46;
+      border: none;
+      border-radius: 7px;
+      padding: 12px 18px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 12px;
     }
 
     @media (max-width: 480px) {
+
       .catalogue-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 9px;
@@ -776,6 +823,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     @media (min-width: 750px) {
+
       .catalogue-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
@@ -789,7 +837,7 @@ document.addEventListener("DOMContentLoaded", function () {
   document.head.appendChild(catalogueStyles);
 
 
-  /* CATALOGUE DETAIL WINDOW */
+  /* 16. SERVICE DETAILS WINDOW */
 
   const detailOverlay = document.createElement("div");
 
@@ -798,18 +846,26 @@ document.addEventListener("DOMContentLoaded", function () {
 
   detailOverlay.innerHTML = `
     <div class="catalogue-detail-box">
-      <button type="button" class="catalogue-detail-close" id="closeCatalogueDetail">
+
+      <button type="button"
+        class="catalogue-detail-close"
+        id="closeCatalogueDetail">
         Close
       </button>
+
       <div id="catalogueDetailContent"></div>
+
     </div>
   `;
 
   document.body.appendChild(detailOverlay);
 
-  const closeCatalogueDetail = function () {
+  const detailContent =
+    document.getElementById("catalogueDetailContent");
+
+  function closeCatalogueDetail() {
     detailOverlay.style.display = "none";
-  };
+  }
 
   document.getElementById("closeCatalogueDetail")
     .addEventListener("click", closeCatalogueDetail);
@@ -821,7 +877,7 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
 
-  /* CATALOGUE DATA */
+  /* 17. CATALOGUE ELEMENTS */
 
   let catalogueItems = [];
   let selectedCategory = "all";
@@ -836,103 +892,46 @@ document.addEventListener("DOMContentLoaded", function () {
     document.getElementById("catalogueSearch");
 
 
-  /* CATEGORY LIST */
+  /* 18. CATEGORY FILTERS */
 
   function renderCatalogueFilters() {
 
+    catalogueFilters.innerHTML = "";
+
+    const allButton = document.createElement("button");
+
+    allButton.type = "button";
+    allButton.className =
+      "catalogue-filter" +
+      (selectedCategory === "all" ? " active" : "");
+
+    allButton.dataset.category = "all";
+    allButton.textContent = "All services";
+
+    catalogueFilters.appendChild(allButton);
+
     const categories = [
       ...new Set(
-        catalogueItems
-          .map(item => item.category || "Other Services")
-          .filter(Boolean)
+        catalogueItems.map(item =>
+          item.category || "Other Services"
+        )
       )
     ];
 
-    catalogueFilters.innerHTML = `
-      <button type="button"
-        class="catalogue-filter ${selectedCategory === "all" ? "active" : ""}"
-        data-category="all">
-        All services
-      </button>
-    `;
-
     categories.forEach(category => {
 
-      catalogueFilters.innerHTML += `
-        <button type="button"
-          class="catalogue-filter ${selectedCategory === category ? "active" : ""}"
-          data-category="${escapeHTML(category)}">
-          ${escapeHTML(category)}
-        </button>
-      `;
+      const button = document.createElement("button");
+
+      button.type = "button";
+      button.className =
+        "catalogue-filter" +
+        (selectedCategory === category ? " active" : "");
+
+      button.dataset.category = category;
+      button.textContent = category;
+
+      catalogueFilters.appendChild(button);
     });
   }
 
-
-  /* DISPLAY CATALOGUE ITEMS */
-
-  function renderCatalogue() {
-
-    const searchTerm = catalogueSearch.value
-      .trim()
-      .toLowerCase();
-
-    const filteredItems = catalogueItems.filter(item => {
-
-      const category = item.category || "Other Services";
-
-      const matchesCategory =
-        selectedCategory === "all" ||
-        category === selectedCategory;
-
-      const searchableText = [
-        item.name,
-        item.category,
-        item.description,
-        item.uses,
-        item.requirements,
-        item.coverage
-      ].join(" ").toLowerCase();
-
-      return (
-        matchesCategory &&
-        searchableText.includes(searchTerm)
-      );
-    });
-
-    if (!filteredItems.length) {
-
-      catalogueResults.innerHTML = `
-        <div class="catalogue-message">
-          No matching services were found.
-          Try another search or category.
-        </div>
-      `;
-
-      return;
-    }
-
-    catalogueResults.innerHTML = filteredItems.map(item => {
-
-      const image = safeImageURL(item.imageUrl);
-
-      const imageHTML = image
-        ? `<img src="${escapeHTML(image)}"
-             alt="${escapeHTML(item.name)}"
-             loading="lazy">`
-        : `<div class="catalogue-message">
-             Photo coming soon
-           </div>`;
-
-      const price = item.price
-        ? `Price: ${escapeHTML(item.price)} ${escapeHTML(item.unit || "")}`
-        : "Request a quotation";
-
-      return `
-        <article class="catalogue-card">
-
-          ${imageHTML}
-
-          <div class="catalogue-card-content">
-
-            <span class="catalogue-catego
+  catalogueFilters.addEventListener("click", function (eve
